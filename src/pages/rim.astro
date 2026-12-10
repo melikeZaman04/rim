@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer.astro';
+import MaskReveal from '../components/ui/MaskReveal';
+import Reveal from '../components/ui/Reveal';
+---
+
+<BaseLayout title="Rim — Ruhumun Ruhu | RİM Akademi" description="Adımızı aldığımız çocuk: Gazzeli Rim'in hikâyesi.">
+  <Header client:load />
+  <main class="rim">
+    <section class="rim__hero">
+      <div class="container rim__hero-inner">
+
+        <div class="rim__hero-copy">
+        <p class="eyebrow rim__eyebrow">Adımızı aldığımız çocuk</p>
+        <MaskReveal
+          client:load
+          as="h1"
+          className="rim__title display display--xl"
+          onMount
+          delay={0.3}
+          accentLast
+          lines={['Rim.', 'Ruhumun ruhu.']}
+        />
+        <p class="rim__dates">2020 — 22 Kasım 2023 · Nuseyrat, Gazze</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rim__story">
+      <div class="container grid">
+        <aside class="rim__aside">
+          <Reveal client:visible>
+            <figure class="rim__photo">
+              <img src="/images/rim/rim-ve-dedesi.jpg" alt="Rim, dedesi Halid Nebhan'ın kucağında" />
+              <figcaption>Rim ve dedesi Halid Nebhan · Nabhan ailesinin izniyle</figcaption>
+            </figure>
+            <p class="rim__quote display display--md">
+              "Rûhu'r-rûh.<br /><span class="italic-accent">Ruhumun ruhu.</span>"
+            </p>
+            <p class="rim__quote-by">— Halid Nebhan, dedesi</p>
+          </Reveal>
+        </aside>
+
+        <article class="rim__text">
+          <Reveal client:visible>
+            <p class="rim__p rim__p--lead">
+              Rim üç yaşındaydı. Gazze'nin ortasındaki Nuseyrat mülteci kampında, beş yaşındaki
+              kardeşi Tarık'la aynı evde büyüyordu. Babası yurt dışında çalıştığı için çocukların
+              dünyası dedeleri Halid'in etrafında dönüyordu: ona sarılır, yanaklarından, burnundan
+              öpülünce kıkırdardı.
+            </p>
+            <p class="rim__p">
+              22 Kasım 2023 gecesi iki kardeş uykudayken kampa düzenlenen hava saldırısında hayatını
+              kaybetti. Ertesi gün çekilen görüntülerde dedesi Rim'in cansız bedenini kucağına aldı,
+              saçını taradı, yüzünü sildi, gözlerinden öptü ve ona Arapça <em>"rûhu'r-rûh"</em> —
+              <em>ruhumun ruhu</em> — diye seslendi. "Onu öptüm ama uyanmadı," dedi.
+            </p>
+            <p class="rim__p">
+              O birkaç saniyelik görüntü dünyanın dört bir yanında milyonlarca insana ulaştı. Rim,
+              bir sayının içindeki isimsiz bir çocuk olmaktan çıkıp bir yüz, bir gülüş ve bir
+              kaybın ağırlığı oldu.
+            </p>
+            <p class="rim__p">
+              Halid dede yasını işe dönüştürdü. Yerinden edilmiş çocuklara oyuncak dağıtan,
+              "Rim: Ruhun Ruhu" adını taşıyan bir girişim başlattı; kampta yemek dağıtırken
+              görüntülendi. 16 Aralık 2024'te, bir yıl önce torununu uğurladığı aynı kampta, o da
+              bir saldırıda hayatını kaybetti.
+            </p>
+            <p class="rim__p">
+              Rim'in doğum günü olan 23 Aralık, bugün "Dünya Şehit Çocuklar Günü" olarak anılmaya
+              başlandı; hikâyesi çocuklar için kitaplaştırıldı.
+            </p>
+          </Reveal>
+
+          <Reveal client:visible delay={0.15} className="rim__why">
+            <p class="eyebrow">Neden RİM?</p>
+            <p class="rim__p">
+              Bu topluluğun adı bir kısaltma değil, bir hatıra. "İnsan · Düşünce · Değer"
+              dediğimizde aklımızda hep o üç yaşındaki çocuk var. Her buluşmayı, her sohbeti ve
+              her atölyeyi, unutulmasına izin vermediğimiz bir ismin gölgesinde yapıyoruz.
+            </p>
+          </Reveal>
+        </article>
+      </div>
+    </section>
+
+    <section class="rim__close">
+      <div class="container">
+        <p class="rim__close-line display display--lg">Onu hatırlıyoruz.</p>
+        <a href="/" class="btn btn--ghost rim__close-btn"><span>Ana sayfaya dön</span><span class="btn__arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .rim__hero {
+    position: relative;
+  }
+  .rim__hero-inner {
+    padding-block: var(--space-xl) var(--space-2xl);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-taupe) 70%, transparent);
+  }
+  .rim__hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .rim__title {
+    max-width: 12ch;
+  }
+  .rim__dates {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .rim__story {
+    padding-block: var(--section-gap);
+  }
+  .rim__aside {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+  .rim__photo {
+    margin: 0 0 var(--space-lg);
+    max-width: 360px;
+  }
+  .rim__photo img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+  .rim__photo figcaption {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .rim__quote {
+    line-height: 1.15;
+  }
+  .rim__quote-by {
+    margin-top: var(--space-sm);
+    font-size: 13px;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+  }
+  .rim__text {
+    grid-column: 7 / span 6;
+  }
+  .rim__p {
+    line-height: 1.85;
+    margin-bottom: var(--space-md);
+  }
+  .rim__p--lead {
+    font-size: 19px;
+  }
+  .rim__p em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.12em;
+    color: var(--color-olive);
+  }
+  .rim__text :global(.rim__why) {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid color-mix(in srgb, var(--color-taupe) 70%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .rim__close {
+    padding-block: clamp(40px, 5vw, 64px);
+    text-align: center;
+    background: var(--color-dark-olive);
+    color: var(--color-contrast-fg);
+  }
+  .rim__close .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+  .rim__close-line {
+    font-style: italic;
+  }
+  /* Koyu zemin üzerinde ince, çerçeveli buton */
+  .rim__close-btn {
+    color: var(--color-contrast-fg);
+    border-color: color-mix(in srgb, var(--color-contrast-fg) 45%, transparent);
+  }
+  .rim__close-btn::before {
+    background: var(--color-contrast-fg);
+  }
+  .rim__close-btn:hover {
+    color: var(--color-dark-olive);
+    border-color: var(--color-contrast-fg);
+  }
+  @media (max-width: 900px) {
+    .rim__aside,
+    .rim__text {
+      grid-column: 1 / -1;
+      position: static;
+    }
+    .rim__aside {
+      margin-bottom: var(--space-xl);
+    }
+  }
+</style>

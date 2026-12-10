@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer.astro';
+import ParticipationForm from '../components/participation/ParticipationForm';
+import { LeafGlyph } from '../components/participation/icons';
+import '../styles/participation.css';
+
+// Not: statik build'de Astro.url.searchParams boş gelir (?etkinlik= çalışma
+// zamanında tarayıcıda okunur, bkz. ParticipationForm.tsx). Burada yalnızca
+// sayfa meta verisi için kullanılır.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+
+<BaseLayout
+  title="Katılım Formu — RİM Akademi"
+  description="RİM Akademi'deki atölye, ders ve buluşmalara katılmak için bilgilerinizi bırakın."
+>
+  <Header client:load />
+
+  <main>
+    <section class="katilim-section">
+      <div class="container katilim-wrap">
+        <div class="katilim-card">
+          <LeafGlyph className="katilim-leaf" />
+          <ParticipationForm client:load turnstileSiteKey={turnstileSiteKey} />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

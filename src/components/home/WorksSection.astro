@@ -1,0 +1,168 @@
+---
+import Reveal from '../ui/Reveal';
+import { programs } from '../../data/schedule';
+import { workSlugs } from '../../data/works';
+import { events } from '../../data/events';
+
+// Listenin sırası: önce detay sayfası olan çalışmalar, sonra kalan programlar.
+const numbered = events.map((e, i) => ({
+  slug: e.slug,
+  number: String(i + 1).padStart(2, '0'),
+  title: e.title,
+  meta: programs.find((p) => p.id === e.programId)
+    ? `${programs.find((p) => p.id === e.programId)!.when} · ${programs.find((p) => p.id === e.programId)!.time}`
+    : 'Dayanışma',
+  href: workSlugs.includes(e.slug) ? `/calismalar/${e.slug}` : undefined,
+}));
+
+const extra = programs
+  .filter((p) => !events.some((e) => e.programId === p.id))
+  .map((p) => ({
+    slug: p.id,
+    number: '—',
+    title: p.title,
+    meta: `${p.when} · ${p.time}`,
+    href: undefined as string | undefined,
+  }));
+
+const rows = [...numbered, ...extra];
+---
+
+<section class="works" id="calismalarimiz">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow works__label">03 / Öğrenme ve üretme</p>
+        <h2 class="section-head__title display">Çalışmalarımız</h2>
+      </div>
+      <p class="section-head__note">
+        Kur'an okumalarından sanata ve dayanışmaya uzanan ortak bir alan.
+      </p>
+    </div>
+
+    <div class="works__grid">
+      <figure class="works__photo">
+        <img
+          src="/images/events/tefsir-dersi.jpg"
+          alt="Çimenlikte halka olmuş katılımcıların ellerinde tuttuğu tefsir kitapları ve üzerlerine konmuş güller"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Tefsir buluşmalarımızdan bir kare.</figcaption>
+      </figure>
+
+      <ul class="works__list">
+        {
+          rows.map((r, i) => (
+            <li>
+              <Reveal client:visible delay={Math.min(i, 5) * 0.05}>
+                {r.href ? (
+                  <a class="works__row" href={r.href}>
+                    <span class="works__n">{r.number}</span>
+                    <span class="works__main">
+                      <span class="works__title">{r.title}</span>
+                      <span class="works__meta">{r.meta}</span>
+                    </span>
+                    <span class="works__arrow" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="works__row works__row--plain">
+                    <span class="works__n">{r.number}</span>
+                    <span class="works__main">
+                      <span class="works__title">{r.title}</span>
+                      <span class="works__meta">{r.meta}</span>
+                    </span>
+                  </span>
+                )}
+              </Reveal>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .works {
+    padding-block: var(--section-gap);
+  }
+  .works__label {
+    color: var(--color-muted);
+  }
+
+  .works__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+    align-items: start;
+  }
+
+  .works__photo {
+    margin: 0;
+  }
+  .works__photo img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    background: var(--color-linen);
+  }
+  .works__photo figcaption {
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .works__row {
+    display: grid;
+    grid-template-columns: 35px 1fr 24px;
+    gap: 10px;
+    align-items: center;
+    padding: 19px 0;
+    border-top: 1px solid var(--color-taupe);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+  .works__row--plain {
+    grid-template-columns: 35px 1fr;
+  }
+  a.works__row:hover {
+    background: color-mix(in srgb, var(--color-sage) 70%, transparent);
+    color: var(--color-olive);
+  }
+  .works__n {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+  }
+  .works__main {
+    display: block;
+    min-width: 0;
+  }
+  .works__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .works__meta {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .works__arrow {
+    justify-self: end;
+  }
+
+  @media (max-width: 650px) {
+    .works__grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .works__photo img {
+      height: 350px;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer.astro';
+---
+
+<BaseLayout title="KVKK Aydınlatma Metni — RİM Akademi" description="Kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
+  <Header client:load />
+
+  <main class="kvkk">
+    <div class="container kvkk__inner">
+      <p class="eyebrow">Kişisel Verilerin Korunması</p>
+      <h1 class="display display--md kvkk__title">KVKK Aydınlatma Metni</h1>
+      <p class="kvkk__body">
+        Bu sayfa, katılım formu üzerinden toplanan kişisel verilerin işlenmesine ilişkin aydınlatma
+        metni için ayrılmıştır. Metin, RİM Akademi yönetimi tarafından veri işleme amaçları, hukuki
+        sebep, saklama süresi, aktarılan taraflar ve varsa yurt dışına aktarım koşulları
+        netleştirilip onaylandıktan sonra buraya eklenecektir.
+      </p>
+      <p class="kvkk__body">
+        Bu metin yayınlanana kadar katılım formu yalnızca test/geliştirme amacıyla kullanılmalı,
+        gerçek kişisel veri toplamak için kullanılmamalıdır. Ayrıntılar için bkz.
+        <code>docs/PARTICIPATION_SETUP.md</code>.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .kvkk {
+    padding-block: clamp(110px, 14vh, 170px) var(--section-gap);
+  }
+  .kvkk__inner {
+    max-width: 68ch;
+  }
+  .kvkk__title {
+    margin-top: 10px;
+  }
+  .kvkk__body {
+    margin-top: var(--space-lg);
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+  .kvkk__body code {
+    font-family: var(--font-body);
+    background: var(--color-linen);
+    padding: 2px 6px;
+  }
+</style>

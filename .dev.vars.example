@@ -1,0 +1,16 @@
+# Yerel geliştirme için Cloudflare Pages Function ortam değişkenleri.
+# Kopyala: cp .dev.vars.example .dev.vars   (bu dosya .gitignore'da, commit edilmez)
+# Kullanım: npx wrangler pages dev ./dist
+#
+# REGISTRATION_MOCK=1 iken /api/register, Google Apps Script'e hiç istek
+# atmadan, Turnstile doğrulaması aramadan sentetik bir başarı yanıtı döner.
+# Bu değişkeni Cloudflare Pages dashboard'da (Production/Preview) ASLA
+# tanımlamayın — orada tanımlıysa fonksiyon mock modda çalışmaya devam eder.
+REGISTRATION_MOCK=1
+
+# Gerçek uçtan uca testi yerelde denemek isterseniz mock'u kapatıp aşağıdakileri
+# gerçek (test amaçlı) değerlerle doldurun:
+# REGISTRATION_MOCK=0
+# GOOGLE_APPS_SCRIPT_URL=
+# GOOGLE_APPS_SCRIPT_SECRET=
+# TURNSTILE_SECRET_KEY=

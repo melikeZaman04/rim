@@ -1,0 +1,336 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer.astro';
+import Reveal from '../components/ui/Reveal';
+import Values from '../components/home/Values.astro';
+---
+
+<BaseLayout
+  title="Hakkımızda — RİM Akademi"
+  description="RİM Akademi'nin hikâyesi 2017'de Batman'da, küçük bir buluşmayla başladı. İnsanı, düşünceyi ve değerleri merkeze alan bir topluluğu tanıyın."
+>
+  <Header client:load />
+
+  <main class="about-page">
+    <!-- 01 / Hikâyemiz -->
+    <section class="story" id="hikayemiz">
+      <div class="container story__grid">
+        <aside class="story__side">
+          <Reveal client:visible>
+            <p class="eyebrow">01 / Hikâyemiz</p>
+            <p class="story__year display">2017</p>
+            <p class="eyebrow eyebrow--muted">Batman, Türkiye</p>
+          </Reveal>
+        </aside>
+
+        <article class="story__copy">
+          <Reveal client:visible>
+            <h2 class="story__title display">Her güzel hikâye<br />bir niyetle başlar.</h2>
+          </Reveal>
+
+          <Reveal client:visible delay={0.06}>
+            <p class="story__p">
+              RİM Akademi'nin hikâyesi, 2017 yılında küçük ama gönülden bir buluşmayla başladı.
+              Batman'da, Kur'an'ı anlamak, üzerinde düşünmek ve hayatımıza taşımak amacıyla bir
+              araya gelen birkaç kadının samimi gayreti, zamanla daha büyük bir paylaşımın ilk
+              adımına dönüştü.
+            </p>
+            <p class="story__p">
+              Mütevazı bir ortamda başlayan bu buluşmalar, zamanla yalnızca derslerin yapıldığı
+              bir birliktelik olmaktan çıktı; dostlukların kurulduğu, fikirlerin paylaşıldığı,
+              gönüllerin birbirine yaklaştığı ve birlikte öğrenmenin güzelliğinin keşfedildiği
+              bir ortama dönüştü.
+            </p>
+            <p class="story__p">
+              Yıllar içinde büyüyen bu birliktelik, yeni arayışları ve daha fazla insana ulaşma
+              arzusunu beraberinde getirdi. Kur'an ve tefsir dersleriyle başlayan yolculuğumuz;
+              okumaya, düşünmeye, kültüre, sanata, üretmeye ve paylaşmaya uzanan daha geniş bir
+              ufka açıldı.
+            </p>
+          </Reveal>
+
+          <Reveal client:visible delay={0.1}>
+            <blockquote class="story__quote">
+              <p class="display">
+                "RİM Akademi yalnızca bir mekân değil; bir niyetin, bir emeğin ve
+                birlikte yol almanın hikâyesidir."
+              </p>
+            </blockquote>
+          </Reveal>
+
+          <Reveal client:visible delay={0.14}>
+            <p class="story__p">
+              RİM Akademi, işte bu birikimin, emeğin ve ortak bir niyetin ürünü olarak doğdu.
+              Geçmişten aldığı ilhamı geleceğe taşıyan akademimiz; kadınların, çocukların ve
+              gençlerin kendilerini geliştirebilecekleri, yeteneklerini keşfedebilecekleri,
+              birlikte öğrenip üretebilecekleri bir buluşma alanı olmayı amaçlıyor.
+            </p>
+            <p class="story__p">
+              Bugün bu hikâyeye yeni insanlar, yeni fikirler ve yeni heyecanlar ekleniyor. Her
+              buluşmada yeniden filizlenen bu yolculuğun, daha nice güzel hatıraya ve hayırlı
+              başlangıçlara vesile olmasını diliyoruz.
+            </p>
+          </Reveal>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / Neye inanıyoruz -->
+    <Values />
+
+    <!-- 03 / Bizimle tanışın -->
+    <section class="next">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 / Bizimle tanışın</p>
+            <h2 class="section-head__title display">Tanımak yetmez,<br />birlikte olun.</h2>
+          </div>
+          <p class="section-head__note">
+            Hikâyemizi okudunuz; şimdi sırada bizi buluşmalarımızda tanımak var.
+          </p>
+        </div>
+
+        <div class="next__grid">
+          <Reveal client:visible>
+            <a class="next__card" href="/#program">
+              <span class="eyebrow">Program</span>
+              <h3 class="next__card-title display">Bu hafta<br />RİM'de.</h3>
+              <p class="next__card-text">
+                Haftalık ders ve atölyelerimize göz atın; ön kayıt gerekmeden katılın.
+              </p>
+              <span class="next__arrow" aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+
+          <Reveal client:visible delay={0.06}>
+            <a class="next__card" href="/#calismalarimiz">
+              <span class="eyebrow">Çalışmalarımız</span>
+              <h3 class="next__card-title display">Öğrenme ve<br />üretme.</h3>
+              <p class="next__card-text">
+                Kur'an okumalarından sanata ve dayanışmaya uzanan çalışmalarımızı keşfedin.
+              </p>
+              <span class="next__arrow" aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+
+          <Reveal client:visible delay={0.12}>
+            <a class="next__card" href="/rim">
+              <span class="eyebrow">Rim</span>
+              <h3 class="next__card-title display">Adımızı aldığımız<br />çocuk.</h3>
+              <p class="next__card-text">
+                İsmimizin hikâyesini ve Rim'i anlatan sayfamızı okuyun.
+              </p>
+              <span class="next__arrow" aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+
+          <Reveal client:visible delay={0.18}>
+            <a class="next__card next__card--form" href="mailto:rimakademim@gmail.com">
+              <figure class="next__form-shot">
+                <img
+                  src="/images/afis/basvuru-formu.jpg"
+                  alt="Atölye ve Etkinlik Katılım Formu: ad soyad, telefon, e-posta ve katılmak istenen etkinlik alanları"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <span class="next__form-body">
+                <span class="eyebrow">Başvuru Formu</span>
+                <h3 class="next__card-title display">Atölye ve etkinliklere<br />katılın.</h3>
+                <p class="next__card-text">
+                  Bilgilerinizi bırakın, atölye ve etkinliklerimizden haberdar edelim.
+                </p>
+              </span>
+              <span class="next__arrow" aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kapanış çağrısı -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <div>
+          <p class="eyebrow cta__label">04 / İletişim</p>
+          <h2 class="cta__title display">Sana da yerimiz var.</h2>
+        </div>
+        <a class="btn btn--dark cta__btn" href="mailto:rimakademim@gmail.com">
+          <span>Bize ulaşın</span>
+          <span class="btn__arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* ---- 01 Hikâyemiz ---- */
+  .story {
+    padding-block: var(--section-gap);
+  }
+  .story__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.6fr;
+    gap: 8%;
+    align-items: start;
+  }
+  .story__side {
+    position: sticky;
+    top: 110px;
+  }
+  .story__year {
+    margin: 14px 0 6px;
+    font-size: clamp(64px, 7vw, 108px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: var(--color-olive);
+  }
+  .story__title {
+    margin-bottom: 28px;
+    font-size: clamp(34px, 4vw, 56px);
+    letter-spacing: -0.03em;
+  }
+  .story__p {
+    max-width: 70ch;
+    margin-bottom: 20px;
+    font-size: 17px;
+    line-height: 1.85;
+    color: color-mix(in srgb, var(--color-charcoal) 88%, var(--color-ivory));
+  }
+  .story__p:last-child {
+    margin-bottom: 0;
+  }
+  .story__quote {
+    margin: var(--space-xl) 0;
+    padding-left: var(--space-lg);
+    border-left: 2px solid var(--color-olive);
+  }
+  .story__quote p {
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.4;
+    color: var(--color-olive);
+    letter-spacing: -0.015em;
+  }
+
+  /* ---- 03 Bizimle tanışın ---- */
+  .next {
+    padding-block: var(--section-gap);
+    background: var(--color-linen);
+  }
+  .next__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+  .next__card {
+    position: relative;
+    display: block;
+    padding: var(--space-lg);
+    background: var(--color-ivory);
+    border: 1px solid var(--color-taupe);
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+  .next__card:hover {
+    background: #fff;
+    border-color: var(--color-olive);
+  }
+  .next__card-title {
+    margin: 14px 0 12px;
+    font-size: clamp(24px, 2.2vw, 30px);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .next__card-text {
+    max-width: 32ch;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+  .next__arrow {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    color: var(--color-olive);
+    transition: transform 240ms ease;
+  }
+  .next__card:hover .next__arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* Başvuru formu kartı: diğerlerinden farklı olarak bir görsel önizlemesi taşır */
+  .next__card--form {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+    padding-right: calc(var(--space-lg) + 28px);
+  }
+  .next__form-shot {
+    flex: none;
+    width: 88px;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-linen);
+    border: 1px solid var(--color-taupe);
+  }
+  .next__form-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .next__form-body {
+    display: block;
+    min-width: 0;
+  }
+
+  /* ---- kapanış ---- */
+  .cta {
+    background: var(--color-dark-olive);
+    color: var(--color-contrast-fg);
+    padding-block: clamp(56px, 7vw, 86px);
+  }
+  .cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .cta__label {
+    color: color-mix(in srgb, var(--color-contrast-fg) 70%, transparent);
+  }
+  .cta__title {
+    margin-top: 10px;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: -0.04em;
+  }
+  .cta__btn {
+    min-width: 220px;
+  }
+
+  @media (max-width: 900px) {
+    .story__grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .story__side {
+      position: static;
+    }
+    .next__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .story__year {
+      font-size: 80px;
+    }
+    .cta__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

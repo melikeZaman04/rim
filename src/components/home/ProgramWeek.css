@@ -1,0 +1,133 @@
+/* Hafta şeridi + seçili günün programı */
+
+.week__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: 12px;
+}
+.week__range {
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+.week__nav {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-taupe);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+.week__nav:hover {
+  background: var(--color-dark-olive);
+  border-color: var(--color-dark-olive);
+  color: var(--color-contrast-fg);
+}
+
+.week__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--color-taupe);
+}
+.week__day {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 12px 4px;
+  border: 0;
+  border-right: 1px solid var(--color-taupe);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.week__day:last-child {
+  border-right: 0;
+}
+.week__day:hover {
+  background: var(--color-linen);
+}
+.week__day[aria-pressed='true'] {
+  background: var(--color-dark-olive);
+  color: var(--color-contrast-fg);
+}
+/* Bugün seçili değilken de belli olsun */
+.week__day.is-today:not([aria-pressed='true']) b {
+  color: var(--color-olive);
+}
+.week__day b {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+}
+.week__dow,
+.week__count {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.week__day.is-skeleton {
+  min-height: 78px;
+  align-content: start;
+}
+
+.week__date {
+  margin: 26px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-olive);
+  min-height: 1.2em;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  gap: 15px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--color-taupe);
+}
+.lesson:first-child {
+  border-top: 1px solid var(--color-taupe);
+}
+.lesson__time {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-olive);
+}
+.lesson__kind {
+  color: var(--color-muted);
+}
+.lesson__title {
+  margin: 3px 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.lesson__desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.week__empty {
+  padding: 24px 0;
+  border-top: 1px solid var(--color-taupe);
+  color: var(--color-muted);
+  font-size: 15px;
+  min-height: 3em;
+}
+
+@media (max-width: 650px) {
+  .lesson {
+    grid-template-columns: 54px 1fr;
+  }
+  .week__day b {
+    font-size: 20px;
+  }
+  .week__count {
+    display: none;
+  }
+}

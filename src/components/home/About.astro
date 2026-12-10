@@ -1,0 +1,103 @@
+---
+import Reveal from '../ui/Reveal';
+---
+
+<section class="about" id="hakkimizda">
+  <div class="container about__grid">
+    <div class="about__side">
+      <p class="eyebrow about__label">01 / Hikâyemiz</p>
+      <p class="about__year">2017</p>
+      <p class="eyebrow about__place">Batman, Türkiye</p>
+    </div>
+
+    <div class="about__copy">
+      <Reveal client:visible>
+        <h2 class="about__title display">Her güzel hikâye<br />bir niyetle başlar.</h2>
+      </Reveal>
+
+      <Reveal client:visible delay={0.08}>
+        <p class="about__p">
+          RİM Akademi'nin hikâyesi, 2017 yılında küçük ama gönülden bir buluşmayla başladı.
+          Batman'da, Kur'an'ı anlamak, üzerinde düşünmek ve hayatımıza taşımak amacıyla bir
+          araya gelen birkaç kadının samimi gayreti, zamanla daha büyük bir paylaşımın ilk
+          adımına dönüştü.
+        </p>
+        <p class="about__p">
+          Bugün kadınların, çocukların ve gençlerin kendilerini geliştirebileceği, birlikte
+          öğrenip ürettiği bir buluşma alanıyız.
+        </p>
+        <a class="about__more-link" href="/hakkimizda">
+          Tüm hikâyemizi okuyun <span aria-hidden="true">↗</span>
+        </a>
+      </Reveal>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: var(--section-gap);
+  }
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 9%;
+    align-items: start;
+  }
+
+  .about__label,
+  .about__place {
+    color: var(--color-muted);
+  }
+  .about__year {
+    margin: 25px 0;
+    font-family: var(--font-display);
+    font-size: clamp(100px, 14vw, 200px);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+    color: var(--color-olive);
+  }
+
+  .about__title {
+    margin-bottom: 30px;
+    font-size: clamp(38px, 4.4vw, 64px);
+    letter-spacing: -0.04em;
+  }
+  .about__p {
+    max-width: 70ch;
+    margin-bottom: 20px;
+    font-size: 17px;
+    line-height: 1.85;
+    color: color-mix(in srgb, var(--color-charcoal) 88%, var(--color-ivory));
+  }
+  .about__p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about__more-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--color-olive);
+    color: var(--color-olive);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  @media (max-width: 650px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .about__year {
+      margin: 12px 0;
+      font-size: 120px;
+    }
+    .about__title {
+      font-size: 40px;
+    }
+    .about__p {
+      font-size: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header';
+import Footer from '../../components/layout/Footer.astro';
+import Chapter from '../../components/ui/Chapter.astro';
+import MaskReveal from '../../components/ui/MaskReveal';
+import Reveal from '../../components/ui/Reveal';
+import { works } from '../../data/works';
+import { isValidRegistrationEventSlug } from '../../data/registration';
+
+export function getStaticPaths() {
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+const { work } = Astro.props;
+const canRegister = isValidRegistrationEventSlug(work.slug);
+---
+
+<BaseLayout
+  title={`${work.title} — RİM Akademi`}
+  description={work.summary}
+  image={work.poster?.src}
+>
+  <Header client:load />
+
+  <main class="work">
+    <section class="work__main">
+      <div class="container work__layout">
+        {/* Sol sütun scroll boyunca sabit kalır, metin yanından akar. */}
+        <div class="work__intro">
+          <p class="work__kicker eyebrow">{work.kicker}</p>
+
+          <MaskReveal
+            client:load
+            as="h1"
+            className="work__title display display--lg"
+            onMount
+            delay={0.2}
+            accentLast
+            lines={[work.title]}
+          />
+
+          {
+            work.when && (
+              <Reveal client:load delay={0.4}>
+                <p class="work__when">{work.when}</p>
+              </Reveal>
+            )
+          }
+
+          {
+            canRegister && (
+              <Reveal client:load delay={0.5}>
+                <a class="btn work__register" href={`/katilim?etkinlik=${work.slug}`}>
+                  <span>Bu etkinliğe katıl</span>
+                  <span class="btn__arrow">↗</span>
+                </a>
+              </Reveal>
+            )
+          }
+
+        </div>
+
+        <div class="work__body">
+          {
+            work.body.map((p, i) => (
+              <Reveal client:visible delay={Math.min(i, 3) * 0.08}>
+                <p class="work__p">{p}</p>
+              </Reveal>
+            ))
+          }
+
+          {
+            work.highlight && (
+              <Reveal client:visible>
+                <blockquote class="work__highlight">
+                  <p>{work.highlight}</p>
+                </blockquote>
+              </Reveal>
+            )
+          }
+
+          {
+            work.projects?.map((project) => (
+              <article class="work__project">
+                <Reveal client:visible>
+                  <h2 class="work__project-title">{project.title}</h2>
+                </Reveal>
+                {project.body.map((p, i) => (
+                  <Reveal client:visible delay={Math.min(i, 3) * 0.08}>
+                    <p class="work__p">{p}</p>
+                  </Reveal>
+                ))}
+                {project.highlight && (
+                  <Reveal client:visible>
+                    <blockquote class="work__highlight">
+                      <p>{project.highlight}</p>
+                    </blockquote>
+                  </Reveal>
+                )}
+                {project.poster && (
+                  <Reveal client:visible>
+                    <figure class="work__poster">
+                      <img
+                        src={project.poster.src}
+                        alt={project.poster.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>Etkinlik afişi</figcaption>
+                    </figure>
+                  </Reveal>
+                )}
+              </article>
+            ))
+          }
+
+          {
+            work.poster && (
+              <Reveal client:visible>
+                <figure class="work__poster">
+                  {/* Afiş derneğin kendi tasarımı: sitenin diline çevrilmez,
+                      sakin bir çerçeve içinde olduğu gibi sergilenir. */}
+                  <img src={work.poster.src} alt={work.poster.alt} loading="lazy" decoding="async" />
+                  <figcaption>Etkinlik afişi</figcaption>
+                </figure>
+              </Reveal>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="work__gallery-wrap">
+      <div class="container">
+        <Chapter index="—" title="Kareler" note="Bu çalışmadan geriye kalanlar." />
+        {
+          work.gallery.length === 0 ? (
+            <p class="work__empty">Bu çalışmanın fotoğrafları henüz eklenmedi.</p>
+          ) : (
+            <ul class="work__gallery">
+              {work.gallery.map((g, i) => (
+                <li class="work__shot">
+                  <Reveal client:visible delay={Math.min(i, 5) * 0.06}>
+                    <figure>
+                      <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                      {g.caption && <figcaption>{g.caption}</figcaption>}
+                    </figure>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <a class="work__back" href="/#calismalarimiz">
+          <span aria-hidden="true">←</span> Bütün çalışmalar
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .work__main {
+    padding-block: clamp(110px, 14vh, 170px) var(--section-gap);
+  }
+  .work__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* Başlık sütunu: sayfa akarken yerinde durur */
+  .work__intro {
+    position: sticky;
+    top: 150px;
+  }
+  .work__intro :global(.work__title) {
+    margin-top: var(--space-sm);
+    max-width: 14ch;
+  }
+
+  .work__when {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-taupe);
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--color-olive);
+    max-width: 14ch;
+  }
+
+  .work__register {
+    margin-top: var(--space-lg);
+  }
+
+  .work__body {
+    max-width: 62ch;
+  }
+  .work__p {
+    font-size: 19px;
+    line-height: 1.85;
+    margin-bottom: var(--space-lg);
+  }
+  .work__highlight {
+    margin: 0 0 var(--space-xl);
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--color-olive);
+  }
+  .work__highlight p {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.3;
+    color: var(--color-olive);
+  }
+
+  /* Başlık altındaki tekil projeler */
+  .work__project {
+    padding-top: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-top: 1px solid var(--color-taupe);
+  }
+  .work__project-title {
+    font-size: clamp(28px, 3vw, 38px);
+    margin-bottom: var(--space-md);
+  }
+
+  /* Afiş: sakin zeminde duran bir nesne gibi */
+  .work__poster {
+    margin: 0;
+    max-width: 440px;
+  }
+  .work__poster img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-taupe);
+    background: var(--color-linen);
+  }
+  .work__poster figcaption {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .work__gallery-wrap {
+    padding-block: var(--space-xl) var(--section-gap);
+    background: var(--color-linen);
+  }
+  .work__gallery {
+    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-md);
+    align-items: start;
+  }
+  .work__shot figure {
+    margin: 0;
+  }
+  /* Kareler aynı ölçüde dursun: farklı oranlar ortak çerçeveye oturur. */
+  .work__shot img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    background: var(--color-ivory);
+  }
+  .work__shot figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .work__empty {
+    margin-top: var(--space-xl);
+    padding: var(--space-xl);
+    border: 1px dashed var(--color-taupe);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  .work__back {
+    display: inline-block;
+    margin-top: var(--space-xl);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--color-olive);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 1000px) {
+    .work__layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    .work__intro {
+      position: static;
+    }
+    .work__intro :global(.work__title),
+    .work__when {
+      max-width: none;
+    }
+  }
+</style>

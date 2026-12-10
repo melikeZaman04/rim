@@ -1,0 +1,133 @@
+---
+import Reveal from '../ui/Reveal';
+
+const shots = [
+  { src: '/images/events/tefsir-dersi-2.jpg', alt: 'Minderlere dizilmiş tefsir kitapları ve yanlarında çay bardakları', caption: 'Okuma buluşmalarından' },
+  { src: '/images/events/tefsir-dersi-3.jpg', alt: 'Elde tutulan bir bardak çay; arkada derse katılanlar', caption: 'Ders halkalarımızdan' },
+  { src: '/images/events/tefsir-dersi.jpg', alt: 'Çimenlikte ellerde tutulan tefsir kitapları ve güller', caption: 'Birlikte okuyoruz' },
+];
+
+const posters = [
+  { src: '/images/afis/camalti-boyama-workshop.jpg', alt: 'Camaltı Boyama Workshop afişi', caption: 'Camaltı Boyama Workshop' },
+  { src: '/images/afis/cocuk-okuma-atolyesi.jpg', alt: 'Çocuklar İçin Okuma Atölyesi afişi', caption: 'Çocuklar İçin Okuma Atölyesi' },
+  { src: '/images/afis/atki-bere-projesi.jpg', alt: 'Atkı Bere Projesi afişi', caption: 'Atkı Bere Projesi' },
+];
+---
+
+<section class="archive" id="arsiv">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow archive__label">04 / Görsel hafıza</p>
+        <h2 class="section-head__title display">RİM'den notlar.</h2>
+      </div>
+      <p class="section-head__note">
+        Buluşmalarımızdan fotoğraflar ve çalışmalarımızın afişleri.
+      </p>
+    </div>
+
+    <ul class="archive__shots">
+      {
+        shots.map((s, i) => (
+          <li>
+            <Reveal client:visible delay={i * 0.06}>
+              <figure>
+                <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            </Reveal>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="archive__posters">
+      {
+        posters.map((p, i) => (
+          <li>
+            <Reveal client:visible delay={i * 0.06}>
+              <figure>
+                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+                <figcaption>{p.caption}</figcaption>
+              </figure>
+            </Reveal>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .archive {
+    background: var(--color-sage);
+    padding-block: var(--section-gap);
+  }
+  .archive__label {
+    color: var(--color-muted);
+  }
+
+  .archive__shots {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .archive__shots figure {
+    margin: 0;
+  }
+  .archive__shots img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    background: var(--color-linen);
+  }
+  .archive__shots figcaption {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .archive__posters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 50px;
+  }
+  .archive__posters figure {
+    margin: 0;
+  }
+  /* Afişler gerçek boyutunda, kırpılmadan gösterilir; kutu görselin
+     kendi oranına göre boyutlanır, boşluk kalmaz. */
+  .archive__posters img {
+    width: 100%;
+    height: auto;
+  }
+  .archive__posters figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .archive__shots img {
+      height: 240px;
+    }
+  }
+  @media (max-width: 650px) {
+    .archive__shots {
+      grid-template-columns: 1fr 1fr;
+    }
+    .archive__shots li:first-child {
+      grid-column: 1 / -1;
+    }
+    .archive__shots li:first-child img {
+      height: 300px;
+    }
+    .archive__shots img {
+      height: 230px;
+    }
+    .archive__posters {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+</style>

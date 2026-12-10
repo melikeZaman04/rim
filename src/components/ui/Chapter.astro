@@ -1,0 +1,15 @@
+---
+interface Props {
+  index: string;
+  /** Fasıl adı. Verilmezse yalnızca numara görünür. */
+  title?: string;
+  note?: string;
+  dark?: boolean;
+}
+const { index, title, note, dark = false } = Astro.props;
+---
+
+<div class={`chapter${dark ? ' chapter--dark' : ''}`}>
+  <span>{title ? `${index} — ${title}` : index}</span>
+  {note && <span class="chapter__note">{note}</span>}
+</div>

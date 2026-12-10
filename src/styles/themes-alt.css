@@ -1,0 +1,50 @@
+/* Kullanılmayan alternatif paletler — yayında Krem tercih edildi (9 Aralık 2026).
+   Bu dosya hiçbir yerden import EDİLMEZ; arşiv amaçlı saklanıyor. */
+
+/* ===== Tema: Gece Zeytini — gece bahçesi, sinematik ===== */
+:root[data-theme='gece'] {
+  --color-ivory: #171c15;
+  --color-linen: #1f2619;
+  --color-taupe: #4a5240;
+  --color-olive: #d9a441;       /* yanık safran */
+  --color-charcoal: #efe7d6;
+  --color-muted: #9aa08c;
+  --color-dark-olive: #efe7d6;  /* kontrast fasıl: açık */
+  --color-contrast-fg: #171c15;
+  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --grain-blend: soft-light;
+  --grain-opacity: 0.12;
+  color-scheme: dark;
+}
+
+/* ===== Tema: Kiremit — Anadolu toprağı ===== */
+:root[data-theme='kiremit'] {
+  --color-ivory: #e4cdb6;
+  --color-linen: #d8bb9e;
+  --color-taupe: #b58a68;
+  --color-olive: #9c3d22;       /* terracotta */
+  --color-charcoal: #2a1b14;
+  --color-muted: #6e5546;
+  --color-dark-olive: #2a1b14;
+  --color-contrast-fg: #e4cdb6;
+  --shadow-card: 0 16px 40px rgba(90, 50, 30, 0.22);
+  --grain-blend: multiply;
+  --grain-opacity: 0.07;
+  color-scheme: light;
+}
+
+/* ===== Tema: Mürekkep & Gül — gece tefsir dersi ===== */
+:root[data-theme='murekkep'] {
+  --color-ivory: #141a2e;
+  --color-linen: #1b2238;
+  --color-taupe: #3c4460;
+  --color-olive: #e7a593;       /* gül kurusu */
+  --color-charcoal: #f1e9dc;
+  --color-muted: #9aa0b5;
+  --color-dark-olive: #f1e9dc;
+  --color-contrast-fg: #141a2e;
+  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.5);
+  --grain-blend: soft-light;
+  --grain-opacity: 0.12;
+  color-scheme: dark;
+}

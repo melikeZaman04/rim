@@ -1,0 +1,47 @@
+.text-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.text-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ring-spin 22s linear infinite;
+}
+
+.text-ring__text {
+  font-family: var(--font-body);
+  font-size: 7.6px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  fill: var(--color-charcoal);
+}
+
+.text-ring--light .text-ring__text {
+  fill: var(--color-contrast-fg);
+}
+
+.text-ring__center {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  color: var(--color-olive);
+}
+
+.text-ring--light .text-ring__center {
+  color: var(--color-contrast-fg);
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-ring__svg {
+    animation: none;
+  }
+}

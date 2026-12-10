@@ -1,0 +1,379 @@
+/* Katılım sayfası — mevcut token sistemini kullanır, yeni renk eklemez. */
+
+.katilim-section {
+  padding-block: clamp(110px, 14vh, 170px) var(--section-gap);
+  background: var(--color-linen);
+}
+
+.katilim-wrap {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ---------- Kart: kemer formu üst, geniş gövde alt ---------- */
+.katilim-card {
+  position: relative;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-taupe);
+  border-radius: clamp(64px, 11vw, 120px) clamp(64px, 11vw, 120px) 18px 18px;
+  padding: clamp(40px, 7vw, 64px) clamp(28px, 6vw, 56px) clamp(48px, 7vw, 64px);
+  box-shadow: var(--shadow-card);
+  overflow: visible;
+}
+
+.katilim-card__crown {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 44px);
+  color: var(--color-dark-olive);
+  letter-spacing: -0.01em;
+  margin-top: clamp(4px, 2vw, 18px);
+}
+
+.katilim-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: clamp(18px, 3vw, 26px) 0;
+  color: color-mix(in srgb, var(--color-olive) 70%, var(--color-taupe));
+}
+
+.katilim-divider__line {
+  height: 1px;
+  width: clamp(40px, 10vw, 90px);
+  background: color-mix(in srgb, var(--color-olive) 35%, var(--color-taupe));
+}
+
+.katilim-card__title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.15;
+  color: var(--color-charcoal);
+  max-width: 20ch;
+  margin-inline: auto;
+}
+
+.katilim-card__lead {
+  text-align: center;
+  max-width: 48ch;
+  margin: var(--space-md) auto 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ---------- Form alanları ---------- */
+.katilim-form {
+  margin-top: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.katilim-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--color-taupe);
+  border-radius: 999px;
+  padding: 4px clamp(16px, 2.6vw, 22px);
+  background: var(--color-ivory);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.katilim-field:has(select) {
+  border-radius: 20px;
+}
+
+.katilim-field__icon {
+  flex: none;
+  display: flex;
+  color: var(--color-olive);
+}
+
+.katilim-field__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.katilim-field__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  margin-bottom: 1px;
+}
+
+.katilim-field__input,
+.katilim-field__select {
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-charcoal);
+  padding: 7px 0;
+  width: 100%;
+}
+
+.katilim-field__select {
+  cursor: pointer;
+}
+
+.katilim-field__chevron {
+  flex: none;
+  color: var(--color-muted);
+}
+
+/* Durumlar */
+.katilim-field:hover {
+  border-color: color-mix(in srgb, var(--color-olive) 45%, var(--color-taupe));
+}
+
+.katilim-field:focus-within {
+  border-color: var(--color-olive);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-olive) 16%, transparent);
+}
+
+.katilim-field--valid {
+  border-color: color-mix(in srgb, var(--color-olive) 55%, var(--color-taupe));
+}
+
+.katilim-field--invalid {
+  border-color: #9b4a3a;
+}
+
+.katilim-field--invalid:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, #9b4a3a 14%, transparent);
+}
+
+.katilim-field__error {
+  margin-top: 6px;
+  margin-left: clamp(16px, 2.6vw, 22px);
+  font-size: 12.5px;
+  color: #9b4a3a;
+}
+
+/* Honeypot — ekran okuyucudan ve görünümden tamamen gizli */
+.katilim-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Onay / checkbox ---------- */
+.katilim-consent {
+  margin-top: var(--space-sm);
+}
+
+.katilim-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.katilim-checkbox input {
+  margin-top: 3px;
+  accent-color: var(--color-olive);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.katilim-checkbox a {
+  color: var(--color-olive);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.katilim-kvkk-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ---------- Gönder butonu ---------- */
+.katilim-submit {
+  margin-top: var(--space-md);
+  width: 100%;
+  justify-content: center;
+  border-radius: 999px;
+  padding-block: 16px;
+  font-size: 15px;
+}
+
+.katilim-submit[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.katilim-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--color-ivory) 40%, transparent);
+  border-top-color: var(--color-ivory);
+  animation: katilim-spin 700ms linear infinite;
+}
+
+@keyframes katilim-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Alt imza ---------- */
+.katilim-signature {
+  margin-top: clamp(32px, 5vw, 44px);
+  text-align: center;
+}
+
+.katilim-signature__hairline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: color-mix(in srgb, var(--color-taupe) 90%, transparent);
+}
+
+.katilim-signature__hairline span {
+  height: 1px;
+  width: clamp(50px, 12vw, 110px);
+  background: currentColor;
+}
+
+.katilim-signature__title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--color-dark-olive);
+}
+
+.katilim-signature__sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* ---------- Dal motifi (köşe) ---------- */
+.katilim-leaf {
+  position: absolute;
+  left: clamp(-18px, -2vw, -8px);
+  bottom: clamp(-14px, -2vw, -6px);
+  width: clamp(72px, 9vw, 110px);
+  height: auto;
+  color: var(--color-olive);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ---------- Form üstü genel hata bandı ---------- */
+.katilim-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.katilim-banner--error {
+  background: color-mix(in srgb, #9b4a3a 10%, var(--color-ivory));
+  border: 1px solid color-mix(in srgb, #9b4a3a 35%, var(--color-taupe));
+  color: #7a3a2d;
+}
+
+.katilim-banner__retry {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ---------- Başarı ekranı ---------- */
+.katilim-success {
+  text-align: center;
+}
+
+.katilim-success__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-olive) 14%, var(--color-ivory));
+  color: var(--color-olive);
+  margin-bottom: var(--space-md);
+}
+
+.katilim-success__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 36px);
+  color: var(--color-dark-olive);
+}
+
+.katilim-success__lead {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+  max-width: 48ch;
+  margin-inline: auto;
+  line-height: 1.75;
+}
+
+.katilim-success__ref {
+  margin-top: var(--space-md);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.katilim-success__ref strong {
+  color: var(--color-charcoal);
+  font-weight: 700;
+}
+
+.katilim-success__actions {
+  margin-top: var(--space-lg);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 650px) {
+  .katilim-card {
+    padding: clamp(32px, 9vw, 40px) 22px 40px;
+  }
+  .katilim-field {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .katilim-spinner {
+    animation: none;
+  }
+}

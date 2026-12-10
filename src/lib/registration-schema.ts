@@ -1,0 +1,154 @@
+/**
+ * Katılım formu doğrulama kuralları. Hem istemci (ParticipationForm.tsx) hem de
+ * sunucu (functions/api/register.ts) bu dosyayı kullanır — tek doğruluk kaynağı
+ * sunucudaki kullanım olsa da, aynı kurallar istemcide anlık geri bildirim için
+ * de çalışır. Framework'ten bağımsız, saf TypeScript.
+ */
+
+export type ContactChannel = 'whatsapp' | 'telefon' | 'eposta';
+
+export const CONTACT_CHANNELS: { value: ContactChannel; label: string }[] = [
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'telefon', label: 'Telefon' },
+  { value: 'eposta', label: 'E-posta' },
+];
+
+export interface RegistrationInput {
+  fullName: string;
+  phone: string;
+  email: string;
+  eventSlug: string;
+  contactChannel: ContactChannel | '';
+  futureAnnouncements: boolean;
+  /** Honeypot alanı — görünmez, dolu gelirse spam sayılır. */
+  website: string;
+  idempotencyKey: string;
+}
+
+export interface FieldErrors {
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  eventSlug?: string;
+  contactChannel?: string;
+}
+
+const NAME_PATTERN = /^[A-Za-zÇçĞğİıÖöŞşÜü\s'.-]+$/;
+
+export function validateFullName(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (!trimmed) return 'Ad soyad zorunludur.';
+  if (trimmed.length < 3) return 'Ad soyad çok kısa.';
+  if (trimmed.length > 80) return 'Ad soyad çok uzun.';
+  if (!NAME_PATTERN.test(trimmed)) return 'Ad soyad yalnızca harf içerebilir.';
+  if (!trimmed.includes(' ')) return 'Lütfen ad ve soyadınızı birlikte yazın.';
+  return undefined;
+}
+
+/**
+ * TR telefon numaralarını kabul eder: +905XXXXXXXXX, 05XXXXXXXXX, 5XXXXXXXXX
+ * (boşluk, tire ve parantez göz ardı edilir). Geçerliyse normalize edilmiş
+ * "+90 5XX XXX XX XX" biçimini döndürür.
+ */
+export function normalizePhone(raw: string): string | undefined {
+  const digits = raw.replace(/[\s().-]/g, '');
+  let national: string | undefined;
+
+  if (/^\+905\d{9}$/.test(digits)) national = digits.slice(3);
+  else if (/^905\d{9}$/.test(digits)) national = digits.slice(2);
+  else if (/^05\d{9}$/.test(digits)) national = digits.slice(1);
+  else if (/^5\d{9}$/.test(digits)) national = digits;
+
+  if (!national) return undefined;
+  return `+90 ${national.slice(0, 3)} ${national.slice(3, 6)} ${national.slice(6, 8)} ${national.slice(8, 10)}`;
+}
+
+export function validatePhone(value: string): string | undefined {
+  if (!value.trim()) return 'Telefon / WhatsApp zorunludur.';
+  if (!normalizePhone(value)) return 'Geçerli bir Türkiye telefon numarası girin (ör. 05XX XXX XX XX).';
+  return undefined;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function validateEmail(value: string, required: boolean): string | undefined {
+  const trimmed = value.trim();
+  if (!trimmed) return required ? 'Bu iletişim kanalını seçtiğiniz için e-posta zorunludur.' : undefined;
+  if (trimmed.length > 254 || !EMAIL_PATTERN.test(trimmed)) return 'Geçerli bir e-posta adresi girin.';
+  return undefined;
+}
+
+export function validateContactChannel(value: string): string | undefined {
+  if (!value) return 'Bir iletişim kanalı seçin.';
+  if (!CONTACT_CHANNELS.some((c) => c.value === value)) return 'Geçersiz iletişim kanalı.';
+  return undefined;
+}
+
+export interface ValidationResult {
+  ok: boolean;
+  errors: FieldErrors;
+  normalized?: {
+    fullName: string;
+    phone: string;
+    email: string;
+    eventSlug: string;
+    contactChannel: ContactChannel;
+    futureAnnouncements: boolean;
+  };
+}
+
+/**
+ * Tam doğrulama. `isValidEventSlug` çağıran taraf verir (istemci ve sunucu
+ * farklı "aktif etkinlik" kümelerine bakabilir — sunucu her zaman en güncel
+ * kümeyi kullanmalıdır).
+ */
+export function validateRegistration(
+  input: RegistrationInput,
+  isValidEventSlug: (slug: string) => boolean,
+): ValidationResult {
+  const errors: FieldErrors = {};
+
+  const nameError = validateFullName(input.fullName);
+  if (nameError) errors.fullName = nameError;
+
+  const phoneError = validatePhone(input.phone);
+  if (phoneError) errors.phone = phoneError;
+
+  const channelError = validateContactChannel(input.contactChannel);
+  if (channelError) errors.contactChannel = channelError;
+
+  const emailRequired = input.contactChannel === 'eposta';
+  const emailError = validateEmail(input.email, emailRequired);
+  if (emailError) errors.email = emailError;
+
+  if (!input.eventSlug) errors.eventSlug = 'Bir etkinlik seçin.';
+  else if (!isValidEventSlug(input.eventSlug)) errors.eventSlug = 'Geçersiz etkinlik seçimi.';
+
+  const ok = Object.keys(errors).length === 0;
+  if (!ok) return { ok, errors };
+
+  const phone = normalizePhone(input.phone)!;
+
+  return {
+    ok,
+    errors,
+    normalized: {
+      fullName: input.fullName.trim().replace(/\s+/g, ' '),
+      phone,
+      email: input.email.trim(),
+      eventSlug: input.eventSlug,
+      contactChannel: input.contactChannel as ContactChannel,
+      futureAnnouncements: input.futureAnnouncements,
+    },
+  };
+}
+
+/**
+ * Google Sheets formül enjeksiyonuna karşı: hücre değeri = + - @ ile
+ * başlıyorsa başına tek tırnak koyarak metin olarak kilitler. (Apps Script
+ * tarafında serbest metin sütunları için kullanılır; telefon sütunu kendi
+ * format kuralıyla — setNumberFormat('@') — korunur, burada dokunulmaz.)
+ */
+export function sanitizeForSheets(value: string): string {
+  return /^[=+\-@]/.test(value) ? `'${value}` : value;
+}

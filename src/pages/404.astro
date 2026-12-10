@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer.astro';
+---
+
+<BaseLayout
+  title="Sayfa bulunamadı — RİM Akademi"
+  description="Aradığınız sayfa bulunamadı. Ana sayfaya dönebilirsiniz."
+>
+  <Header client:load />
+  <main class="notfound">
+    <div class="container notfound__inner">
+      <p class="eyebrow">404</p>
+      <h1 class="notfound__title">Bu yol bir yere çıkmıyor.</h1>
+      <p class="notfound__text">
+        Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.
+        Dilerseniz baştan başlayalım.
+      </p>
+      <nav class="notfound__links" aria-label="Öneriler">
+        <a class="notfound__link" href="/">Ana sayfa</a>
+        <a class="notfound__link" href="/#calismalarimiz">Çalışmalarımız</a>
+        <a class="notfound__link" href="/rim">Rim</a>
+        <a class="notfound__link" href="/#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .notfound {
+    min-height: 72vh;
+    display: grid;
+    place-items: center;
+    padding-block: var(--space-5xl) var(--space-3xl);
+  }
+  .notfound__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  .notfound__title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 88px);
+    max-width: 16ch;
+  }
+  .notfound__text {
+    color: var(--color-muted);
+    max-width: 48ch;
+  }
+  .notfound__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm) var(--space-md);
+    margin-top: var(--space-md);
+  }
+  .notfound__link {
+    padding: 10px 22px;
+    border: 1px solid var(--color-taupe);
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+  }
+  .notfound__link:hover {
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+    color: var(--color-ivory);
+  }
+</style>

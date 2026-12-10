@@ -1,0 +1,208 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-ivory) 0%, transparent);
+  transition: background-color 320ms ease, backdrop-filter 320ms ease;
+}
+
+.site-header--scrolled {
+  background: color-mix(in srgb, var(--color-ivory) 92%, transparent);
+  backdrop-filter: blur(12px) saturate(1.05);
+}
+
+.site-header__inner {
+  /* Logo sayfa kenarına yaklaşsın diye header kendi dar kenar boşluğunu kullanır */
+  padding-inline: clamp(16px, 2.5vw, 40px);
+  max-width: none;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-taupe);
+  transition: padding 320ms ease;
+}
+
+.site-header--scrolled .site-header__inner {
+  padding-block: 10px;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.site-header__logo-img {
+  height: 72px;
+  width: auto;
+  display: block;
+  transition: height 320ms ease;
+}
+
+.site-header--scrolled .site-header__logo-img {
+  height: 58px;
+}
+
+.site-header__logo-img--dark {
+  display: none;
+}
+
+:root[data-theme='gece'] .site-header__logo-img--light,
+:root[data-theme='murekkep'] .site-header__logo-img--light {
+  display: none;
+}
+
+:root[data-theme='gece'] .site-header__logo-img--dark,
+:root[data-theme='murekkep'] .site-header__logo-img--dark {
+  display: block;
+}
+
+.site-header__akademi {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding-bottom: 10px;
+  border-left: 1px solid color-mix(in srgb, var(--color-taupe) 70%, transparent);
+  padding-left: 10px;
+  line-height: 1;
+}
+
+.site-header__nav {
+  display: flex;
+  gap: var(--space-lg);
+  margin-left: clamp(24px, 5vw, 80px);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-charcoal);
+}
+
+.site-header__nav a {
+  position: relative;
+  padding-block: 4px;
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+
+.site-header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--color-olive);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header__nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.site-header__cta {
+  justify-self: end;
+  /* Prototipteki dik köşeli blok; sağda tek renkli durak */
+  display: inline-flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 47px;
+  padding: 13px 19px;
+  font-size: 14px;
+}
+
+.site-header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-olive);
+  transform-origin: left;
+}
+
+.site-header__burger {
+  display: none;
+  justify-self: end;
+  width: 42px;
+  height: 72px;
+  border: 1px solid var(--color-taupe);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.site-header__burger span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-charcoal);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header__burger.is-open span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.site-header__burger.is-open span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto;
+  }
+  /* 108px'lik logo dar ekranda hamburger ile birlikte satırdan taşıyordu */
+  .site-header__logo-img,
+  .site-header--scrolled .site-header__logo-img {
+    height: 54px;
+  }
+  .site-header__akademi {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    padding-bottom: 6px;
+    padding-left: 8px;
+  }
+  .site-header__cta {
+    display: none;
+  }
+  .site-header__burger {
+    display: flex;
+  }
+  .site-header__nav {
+    /* Masaüstünde logodan ayıran boşluk; açılır menüde konumu bozuyor */
+    margin-left: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--page-pad) var(--space-xl);
+    background: var(--color-ivory);
+    border-bottom: 1px solid var(--color-taupe);
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+  .site-header__nav.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .site-header__nav a::after {
+    display: none;
+  }
+}

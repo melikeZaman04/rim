@@ -1,0 +1,62 @@
+---
+import Reveal from '../ui/Reveal';
+
+const values = [
+  { n: '01', title: 'İnsan', text: 'Dostluğun, muhabbetin ve birlikte yaşamanın değerini keşfediyoruz.' },
+  { n: '02', title: 'Düşünce', text: 'Merak ediyor, öğreniyor, sorguluyor ve farklı düşünceler üzerine konuşuyoruz.' },
+  { n: '03', title: 'Değer', text: 'İnancı, kültürü ve paylaşmayı ortak yaşamımızın bir parçası olarak görüyoruz.' },
+];
+---
+
+<section class="values" id="degerlerimiz">
+  <div class="container values__grid">
+    {
+      values.map((v, i) => (
+        <Reveal client:visible delay={i * 0.08} className="value">
+          <p class="eyebrow value__n">{v.n}</p>
+          <h3 class="value__title display">{v.title}</h3>
+          <p class="value__text">{v.text}</p>
+        </Reveal>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .values {
+    background: var(--color-dark-olive);
+    color: var(--color-contrast-fg);
+    padding-block: clamp(44px, 5vw, 60px);
+  }
+  .values__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .values :global(.value) {
+    padding-left: 25px;
+    border-left: 1px solid color-mix(in srgb, var(--color-contrast-fg) 36%, transparent);
+  }
+  .value__n {
+    color: color-mix(in srgb, var(--color-contrast-fg) 68%, transparent);
+  }
+  .value__title {
+    margin: 8px 0 13px;
+    font-size: clamp(32px, 3.2vw, 41px);
+  }
+  .value__text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-contrast-fg) 84%, transparent);
+  }
+
+  @media (max-width: 650px) {
+    .values__grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .value__title {
+      font-size: 34px;
+    }
+  }
+</style>

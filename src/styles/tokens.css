@@ -1,0 +1,47 @@
+:root {
+  /* ===== Palet: Açık Meclis =====
+     Önceki krem palete göre daha serin ve yeşile çalan bir aile;
+     ince çizgiler (hairline) ve koyu zeytin bantlarla birlikte çalışır. */
+  --color-ivory: #f6f5ed;       /* zemin (paper) */
+  --color-linen: #edf0e8;       /* ikincil yüzey */
+  --color-sage: #dfe5d6;        /* bölüm zemini — arşiv */
+  --color-taupe: #cdd2c5;       /* hairline / çerçeve */
+  --color-olive: #52694a;       /* vurgu / etkileşim */
+  --color-dark-olive: #35462f;  /* koyu bant */
+  --color-charcoal: #20271d;    /* metin (ink) */
+  --color-muted: #626b5d;       /* ikincil metin */
+  --color-contrast-fg: #f6f5ed; /* koyu bant üstü metin */
+
+  --shadow-card: 0 12px 32px rgba(32, 39, 29, 0.1);
+  --grain-blend: multiply;
+  --grain-opacity: 0.03;
+
+  /* Spacing — 8px base */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+  --space-5xl: 160px;
+
+  /* Açık Meclis dili dik köşelidir; yarıçaplar yalnızca istisnai yerlerde */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 999px;
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', 'DM Sans', system-ui, sans-serif;
+
+  --container-max: 1480px;
+  --page-pad: clamp(20px, 5.4vw, 80px);
+  --section-gap: clamp(62px, 8vw, 112px);
+
+  color-scheme: light;
+}
+
+/* Yayın paleti: Açık Meclis (10 Aralık 2026 kararı).
+   Alternatif temalar `themes-alt.css` dosyasında, import edilmiyor. */
