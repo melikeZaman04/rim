@@ -173,8 +173,14 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   }
 
   try {
+    // Apps Script Web App'leri bazı durumlarda asıl içeriği 302 ile
+    // script.googleusercontent.com'a yönlendirerek sunar. `redirect: 'follow'`
+    // (fetch'in zaten varsayılanı) bunu şeffafça takip eder; sonuçta elimize
+    // geçen `upstream` her zaman NİHAİ yanıttır — ayrıca JSON içindeki
+    // `ok` alanını da (HTTP 200 olsa bile) aşağıda ayrıca kontrol ediyoruz.
     const upstream = await fetch(env.GOOGLE_APPS_SCRIPT_URL!, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         secret: env.GOOGLE_APPS_SCRIPT_SECRET,

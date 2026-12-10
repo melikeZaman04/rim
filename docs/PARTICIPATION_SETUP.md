@@ -56,6 +56,15 @@ kurumun onayladığı metinle değiştirin.
    de aynısını gireceksiniz. **Bu değeri sohbette veya herhangi bir genel
    yerde paylaşmayın.**
 
+4. **Bakım notu — etkinlik listesi senkronizasyonu:** `Code.gs` içindeki
+   `ALLOWED_EVENT_TITLES` dizisi, `src/data/events.ts`'teki etkinlik
+   başlıklarının (ve "Henüz karar vermedim" seçeneğinin) bir kopyasıdır. Apps
+   Script bu repoyu canlı olarak okuyamadığı için bu liste **manuel olarak
+   senkron tutulmalıdır**: `events.ts`'te bir etkinlik eklenir/kaldırılır/adı
+   değişirse, `Code.gs`'teki `ALLOWED_EVENT_TITLES` de güncellenip yeniden
+   deploy edilmelidir (bkz. adım 3.7). Aksi halde o etkinlik için gelen
+   başvurular "Geçersiz etkinlik" hatasıyla reddedilir.
+
 ## 3) Web App olarak yayınlama (deployment)
 
 1. Apps Script düzenleyicisinde sağ üstten **Dağıt (Deploy) → Yeni dağıtım**.
@@ -182,6 +191,55 @@ edin.
 - `astro check` bu projede çalıştırılamadı — `@astrojs/check` ve `typescript`
   bağımlılıkları kurulu değil. Doğrulama olarak `npx astro build` çalıştırıldı
   (bkz. proje kökündeki test notları).
-- Gerçek bir Google Apps Script / Turnstile bağlantısı bu oturumda
-  kurulmadığından, uçtan uca (gerçek Sheets'e yazma) akış test edilmedi;
-  yalnızca mock modda ve form/API doğrulama mantığı test edildi.
+- Gerçek bir Google Apps Script bağlantısı bu oturumda kurulmadığından,
+  uçtan uca (gerçek Sheets'e yazma) akış test edilmedi. Ancak
+  `functions/api/register.ts` tarafı, `npx wrangler pages dev ./dist` ile
+  gerçekten çalıştırılıp `curl` ile test edildi (aşağıya bakın) — Turnstile
+  doğrulaması da Cloudflare'in gerçek `siteverify` API'sine, Cloudflare'in
+  resmi "her zaman geçer / her zaman reddeder" test anahtarlarıyla karşı
+  karşıya getirilerek canlı doğrulandı (mock veya varsayım değil).
+- `Code.gs`'in güvenlik sertleştirmesi (formula injection, şema doğrulama,
+  idempotency, kilit sırası, benzersiz başvuru numarası vb.) **kod incelemesi
+  ile doğrulandı**, gerçek bir Apps Script deployment'ında *çalıştırılarak*
+  test edilmedi — bunun için bkz. "Code.gs test senaryoları" bölümü.
+- `ALLOWED_EVENT_TITLES` (Code.gs) ile `src/data/events.ts` arasındaki eşleşme
+  otomatik değildir; manuel senkronizasyon gerektirir (bkz. adım 2.4).
+
+## Cloudflare Function (`/api/register`) testleri — gerçekten çalıştırılarak doğrulandı
+
+`npx wrangler pages dev ./dist` ile yerel bir Cloudflare Workers ortamında
+başlatılıp `curl` ile denendi (bu oturumda, bu rehberi yazarken):
+
+| Senaryo | Sonuç |
+|---|---|
+| Geçerli gönderim (mock modda) | `{"ok":true,"referenceNumber":"RIM-...","mock":true}` |
+| Boş zorunlu alanlar | Her alan için ayrı `fieldErrors` ile 400 |
+| Geçersiz telefon formatı | `phone` alanı için hata |
+| Geçersiz e-posta formatı | `email` alanı için hata |
+| İletişim kanalı "E-posta", e-posta boş | `email` alanı zorunlu hatası |
+| Geçersiz etkinlik slug'ı | `eventSlug` alanı için hata |
+| Honeypot dolu (bot) | Sessizce sahte `ok:true` döner, hiçbir şeye yazılmaz |
+| Çok hızlı gönderim (`renderedAt` az önce) | Aynı sessiz bot yanıtı |
+| Art arda hızlı istekler (aynı IP) | 429 "Çok sık istek gönderildi" |
+| Eksik ortam değişkenleri (mock kapalı) | 500 "Sunucu şu anda başvuruları kabul edemiyor" — **sahte başarı döndürmüyor** |
+| Geçersiz Turnstile token (Cloudflare'in resmi "her zaman reddeder" test anahtarıyla, gerçek `siteverify` API'sine karşı) | 403 "Güvenlik doğrulaması tamamlanamadı" |
+| Geçerli Turnstile (resmi "her zaman geçer" test anahtarı), ama `GOOGLE_APPS_SCRIPT_URL` ulaşılamaz bir adres | 502 "Başvurunuz kaydedilemedi" — bağlantı hatası detayı sızdırılmadı |
+
+## Code.gs test senaryoları — kod incelemesiyle doğrulanan, çalıştırılarak doğrulanmayan
+
+Aşağıdaki senaryolar `Code.gs`'in mantığı okunarak (statik analiz) teyit
+edildi. Gerçek bir Apps Script deployment'ı olmadan çalıştırılarak test
+edilemedi — production'a geçmeden önce en azından "geçerli gönderim" ve
+"çift gönderim" senaryolarını 8. adımdaki sentetik testle fiilen deneyin.
+
+| Senaryo | Beklenen davranış | Doğrulama şekli |
+|---|---|---|
+| Geçersiz/eksik alan | `validateRequest` reddeder, Sheets'e hiç dokunulmaz | Kod incelemesi |
+| Formula injection (`=HYPERLINK(...)`, `+1+1`, vb. bir isimde) | `sanitizeForSheet` başına `'` ekler, hücre literal metin olarak kalır | Kod incelemesi |
+| Çift gönderim (aynı idempotency key, art arda) | İlk istek satırı yazar; ikinci istek cache'te veya Sheets'te aynı key'i bulup aynı başvuru numarasını döner, ikinci satır açılmaz | Kod incelemesi |
+| Eş zamanlı iki kayıt (farklı key, aynı anda) | `LockService.tryLock` ikinci isteği kuyruğa alır; ilk istek `flush()` ile commit olup kilidi bırakınca ikinci devam eder | Kod incelemesi |
+| Yanlış/eksik `secret` | `validateRequest` kilit almadan "Yetkisiz istek" döner | Kod incelemesi |
+| Cache servisi hata fırlatıyor | `safeCacheGet`/`safeCachePut` hatayı yutar, Sheets yazımı (varsa) etkilenmez | Kod incelemesi |
+| `SpreadsheetApp.openById`/sayfa bulunamıyor | `processRegistration` özel bir `Error` fırlatır, `doPost` bunu yakalayıp genel bir hata mesajı döner (dahili detay sızdırılmaz) | Kod incelemesi |
+| Bildirim e-postası başarısız | `sendNotificationEmailIfConfigured` içindeki try/catch hatayı yutar, kayıt zaten tamamlanmış olduğundan başvuru etkilenmez | Kod incelemesi |
+| Turnstile doğrulaması / Cloudflare rate limiting'in gerçekten çalıştığı | Kodda doğru çağrılıyor (`verifyTurnstile`, `lastSeenByIp`) | **Canlı test edilmedi** — gerçek bir Cloudflare Pages deployment'ı ve gerçek Turnstile anahtarları olmadan doğrulanamaz |
