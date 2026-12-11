@@ -1,6 +1,7 @@
 ---
 import MaskReveal from '../ui/MaskReveal';
 import Reveal from '../ui/Reveal';
+import { SITE_CONTACT } from '../../data/site';
 ---
 
 <section class="contact" id="iletisim">
@@ -18,10 +19,36 @@ import Reveal from '../ui/Reveal';
     </div>
 
     <Reveal client:visible delay={0.1}>
-      <a class="btn btn--dark contact__cta" href="mailto:rimakademim@gmail.com">
-        <span>rimakademim@gmail.com</span>
-        <span class="btn__arrow">↗</span>
-      </a>
+      <div class="contact__links">
+        <a class="contact__link" href={`mailto:${SITE_CONTACT.email}`}>
+          <span class="contact__link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="5.5" width="17" height="13" rx="1.5"></rect>
+              <path d="M4.5 6.5 12 12.5l7.5-6"></path>
+            </svg>
+          </span>
+          <span class="contact__link-text">
+            <span class="contact__link-title">E-posta</span>
+            <span class="contact__link-sub">{SITE_CONTACT.email}</span>
+          </span>
+          <span class="contact__link-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="contact__link" href={SITE_CONTACT.instagramUrl} target="_blank" rel="noreferrer noopener">
+          <span class="contact__link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <circle cx="17" cy="7" r="0.6" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <span class="contact__link-text">
+            <span class="contact__link-title">Instagram</span>
+            <span class="contact__link-sub">RİM'den güncel paylaşımlar</span>
+          </span>
+          <span class="contact__link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </Reveal>
   </div>
 </section>
@@ -50,17 +77,86 @@ import Reveal from '../ui/Reveal';
     margin-top: 14px;
     color: color-mix(in srgb, var(--color-contrast-fg) 82%, transparent);
   }
-  .contact__cta {
-    display: inline-flex;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    min-width: 260px;
+
+  .contact__links {
+    min-width: 300px;
+    border-left: 1px solid color-mix(in srgb, var(--color-contrast-fg) 22%, transparent);
+    padding-left: var(--space-lg);
+  }
+
+  .contact__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 18px 16px;
+    margin-inline: -16px;
+    border-top: 1px solid color-mix(in srgb, var(--color-contrast-fg) 22%, transparent);
+    transition: background-color 220ms ease;
+  }
+  .contact__link:hover {
+    background: color-mix(in srgb, var(--color-contrast-fg) 8%, transparent);
+  }
+
+  .contact__link-icon {
+    flex: none;
+    display: flex;
+    width: 22px;
+    height: 22px;
+    color: color-mix(in srgb, var(--color-contrast-fg) 85%, transparent);
+  }
+  .contact__link-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .contact__link-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .contact__link-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+  .contact__link-sub {
+    font-size: 14px;
+    color: color-mix(in srgb, var(--color-contrast-fg) 70%, transparent);
+  }
+
+  .contact__link-arrow {
+    flex: none;
+    font-size: 18px;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .contact__link:hover .contact__link-arrow {
+    transform: translate(3px, -3px);
   }
 
   @media (max-width: 650px) {
     .contact__inner {
       flex-direction: column;
       align-items: flex-start;
+    }
+    .contact__links {
+      width: 100%;
+      margin-top: var(--space-md);
+      border-left: none;
+      border-top: 1px solid color-mix(in srgb, var(--color-contrast-fg) 22%, transparent);
+      padding-left: 0;
+      padding-top: var(--space-sm);
+    }
+    .contact__link:first-child {
+      border-top: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact__link,
+    .contact__link-arrow {
+      transition: none;
     }
   }
 </style>
