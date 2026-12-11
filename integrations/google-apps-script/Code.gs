@@ -12,9 +12,10 @@
  * ÖNEMLİ — senkronizasyon notu: Bu dosya, Cloudflare tarafındaki
  * src/data/registration.ts ve src/lib/registration-schema.ts ile bir "veri
  * sözleşmesi" paylaşır (ALLOWED_EVENT_TITLES, ALLOWED_CONTACT_CHANNELS,
- * PHONE_PATTERN). Apps Script bu repoyu canlı olarak okuyamadığı için bu
- * listeler MANUEL olarak senkron tutulmalıdır — events.ts'teki etkinlik
- * başlıkları değiştiğinde bu dosyadaki ALLOWED_EVENT_TITLES de güncellenmeli.
+ * ALLOWED_REFERRAL_SOURCES, ALLOWED_AGE_GROUPS, PHONE_PATTERN). Apps Script
+ * bu repoyu canlı olarak okuyamadığı için bu listeler MANUEL olarak senkron
+ * tutulmalıdır — kaynak taraftaki seçenekler değiştiğinde buradaki listeler
+ * de güncellenmeli.
  */
 
 var SHEET_NAME = 'Basvurular';
@@ -46,6 +47,13 @@ var ALLOWED_EVENT_TITLES = [
 
 // src/lib/registration-schema.ts içindeki CONTACT_CHANNELS'in "label" değerleri.
 var ALLOWED_CONTACT_CHANNELS = ['WhatsApp', 'Telefon', 'E-posta'];
+
+// src/lib/registration-schema.ts içindeki REFERRAL_SOURCES'in "label" değerleri.
+var ALLOWED_REFERRAL_SOURCES = ['Instagram', 'Web sitemiz', 'Arkadaş/Tanıdık tavsiyesi', 'Diğer'];
+var MAX_REFERRAL_SELECTIONS = 4;
+
+// src/lib/registration-schema.ts içindeki AGE_GROUPS'in "label" değerleri.
+var ALLOWED_AGE_GROUPS = ['Çocuk', 'Genç', 'Yetişkin'];
 
 // Cloudflare her zaman normalizePhone() çıktısını (ör. "+90 532 123 45 67")
 // gönderir; format bundan sapıyorsa isteği reddederiz.
@@ -189,6 +197,24 @@ function validateRequest(e) {
     return { ok: false, error: 'E-posta iletişim kanalı için e-posta zorunludur.' };
   }
 
+  // Birden fazla kaynak da ", " ile birleştirilmiş tek bir metin olarak gelir.
+  if (typeof body.referralSources !== 'string' || !body.referralSources) {
+    return { ok: false, error: 'Geçersiz "nasıl haberdar oldunuz" seçimi.' };
+  }
+  var referralList = body.referralSources.split(EVENT_TITLES_SEPARATOR);
+  if (referralList.length > MAX_REFERRAL_SELECTIONS) {
+    return { ok: false, error: 'Çok fazla seçim yapıldı.' };
+  }
+  for (var ri = 0; ri < referralList.length; ri++) {
+    if (ALLOWED_REFERRAL_SOURCES.indexOf(referralList[ri]) === -1) {
+      return { ok: false, error: 'Geçersiz "nasıl haberdar oldunuz" seçimi.' };
+    }
+  }
+
+  if (typeof body.ageGroup !== 'string' || ALLOWED_AGE_GROUPS.indexOf(body.ageGroup) === -1) {
+    return { ok: false, error: 'Geçersiz yaş grubu.' };
+  }
+
   // Strict boolean — "true" (string), 1, "evet" vb. KABUL EDİLMEZ.
   if (typeof body.futureAnnouncements !== 'boolean') {
     return { ok: false, error: 'Geçersiz duyuru tercihi.' };
@@ -203,6 +229,8 @@ function validateRequest(e) {
       email: email,
       eventTitles: body.eventTitles,
       contactChannel: body.contactChannel,
+      referralSources: body.referralSources,
+      ageGroup: body.ageGroup,
       futureAnnouncements: body.futureAnnouncements,
     },
   };
@@ -248,7 +276,7 @@ function processRegistration(body) {
   // veya "0" Sheets tarafından sayı/formül olarak yorumlanıp silinmesin.
   sheet.getRange(row, 4, 1, 1).setNumberFormat('@');
 
-  sheet.getRange(row, 1, 1, 11).setValues([[
+  sheet.getRange(row, 1, 1, 13).setValues([[
     referenceNumber,
     registeredAt,
     sanitizeForSheet(body.fullName),
@@ -260,6 +288,8 @@ function processRegistration(body) {
     'Yeni Başvuru',
     '',
     body.idempotencyKey,
+    body.referralSources,
+    body.ageGroup,
   ]]);
 
   // Kilit serbest bırakılmadan ÖNCE yazmaların kalıcı olduğundan emin ol —

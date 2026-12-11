@@ -62,6 +62,27 @@ export function SendIcon() {
   );
 }
 
+export function UsersIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M2.5 19c1.2-3.2 3.8-4.8 6.5-4.8s5.3 1.6 6.5 4.8" />
+      <path d="M15.5 6c1.4.3 2.3 1.4 2.3 2.8 0 1.5-1.1 2.7-2.6 2.9" />
+      <path d="M17 14.6c2 .5 3.4 1.9 4 4.1" />
+    </svg>
+  );
+}
+
+export function MegaphoneIcon() {
+  return (
+    <svg {...base}>
+      <path d="M3.5 10.5v3a1 1 0 0 0 1 1h1.3l1.4 4.3a1 1 0 0 0 1 .7h.3a1 1 0 0 0 1-1.3L8.3 14.5" />
+      <path d="M5.8 10.5 15 6.2c1.1-.5 2.3.3 2.3 1.5v8.6c0 1.2-1.2 2-2.3 1.5l-9.2-4.3a1 1 0 0 1-.6-.9v-1.2a1 1 0 0 1 .6-.9Z" />
+      <path d="M20.5 9.5a4 4 0 0 1 0 5" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon() {
   return (
     <svg {...base} width={16} height={16}>

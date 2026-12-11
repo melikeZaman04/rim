@@ -3,12 +3,15 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { EASE_OUT_QUINT } from '../../lib/motion';
 import MaskReveal from '../ui/MaskReveal';
 import {
+  AGE_GROUPS,
   CONTACT_CHANNELS,
+  REFERRAL_SOURCES,
   validateContactChannel,
   validateEmail,
   validateFullName,
   validatePhone,
   validateRegistration,
+  type AgeGroup,
   type ContactChannel,
   type FieldErrors,
 } from '../../lib/registration-schema';
@@ -19,8 +22,20 @@ import {
   resolveEventParam,
   type RegistrationEventOption,
 } from '../../data/registration';
-import { UserIcon, PhoneIcon, MailIcon, CalendarIcon, SendIcon, ChevronDownIcon, BranchGlyph, HeartGlyph } from './icons';
+import {
+  UserIcon,
+  PhoneIcon,
+  MailIcon,
+  CalendarIcon,
+  SendIcon,
+  UsersIcon,
+  MegaphoneIcon,
+  ChevronDownIcon,
+  BranchGlyph,
+  HeartGlyph,
+} from './icons';
 import EventMultiSelect from './EventMultiSelect';
+import MultiSelectField from './MultiSelectField';
 import FormSuccess from './FormSuccess';
 import FormError from './FormError';
 
@@ -39,6 +54,8 @@ interface FormState {
   email: string;
   eventSlugs: string[];
   contactChannel: ContactChannel | '';
+  referralSources: string[];
+  ageGroup: AgeGroup | '';
   futureAnnouncements: boolean;
   website: string;
 }
@@ -49,6 +66,8 @@ const INITIAL_STATE: FormState = {
   email: '',
   eventSlugs: [],
   contactChannel: '',
+  referralSources: [],
+  ageGroup: '',
   futureAnnouncements: false,
   website: '',
 };
@@ -170,7 +189,15 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setTouched({ fullName: true, phone: true, email: true, eventSlugs: true, contactChannel: true });
+    setTouched({
+      fullName: true,
+      phone: true,
+      email: true,
+      eventSlugs: true,
+      contactChannel: true,
+      referralSources: true,
+      ageGroup: true,
+    });
 
     const result = validateRegistration(
       { ...fields, idempotencyKey: idempotencyKey.current },
@@ -395,6 +422,40 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
         </motion.div>
 
         <motion.div variants={staggerItem}>
+          <div className={fieldClass('ageGroup', !!fields.ageGroup)}>
+            <span className="katilim-field__icon">
+              <UsersIcon />
+            </span>
+            <span className="katilim-field__control">
+              <label className="katilim-field__label" htmlFor="ageGroup">
+                Yaş Grubu
+              </label>
+              <select
+                id="ageGroup"
+                className="katilim-field__select"
+                required
+                value={fields.ageGroup}
+                onChange={(e) => setField('ageGroup', e.target.value as AgeGroup)}
+                onBlur={() => markTouched('ageGroup')}
+              >
+                <option value="" disabled>
+                  Seçiniz
+                </option>
+                {AGE_GROUPS.map((a) => (
+                  <option key={a.value} value={a.value}>
+                    {a.label}
+                  </option>
+                ))}
+              </select>
+            </span>
+            <span className="katilim-field__chevron">
+              <ChevronDownIcon />
+            </span>
+          </div>
+          {errors.ageGroup && <p className="katilim-field__error">{errors.ageGroup}</p>}
+        </motion.div>
+
+        <motion.div variants={staggerItem}>
           <div className={fieldClass('contactChannel', !!fields.contactChannel)}>
             <span className="katilim-field__icon">
               <SendIcon />
@@ -426,6 +487,31 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
             </span>
           </div>
           {errors.contactChannel && <p className="katilim-field__error">{errors.contactChannel}</p>}
+        </motion.div>
+
+        <motion.div variants={staggerItem}>
+          <div className={fieldClass('referralSources', fields.referralSources.length > 0)}>
+            <span className="katilim-field__icon">
+              <MegaphoneIcon />
+            </span>
+            <span className="katilim-field__control">
+              <label className="katilim-field__label" htmlFor="referralSources">
+                RİM Akademi'den Nasıl Haberdar Oldunuz? <span className="katilim-field__hint">(birden fazla seçebilirsiniz)</span>
+              </label>
+              <MultiSelectField
+                id="referralSources"
+                options={REFERRAL_SOURCES}
+                value={fields.referralSources}
+                onChange={(next) => setField('referralSources', next)}
+                onBlur={() => markTouched('referralSources')}
+                invalid={!!errors.referralSources}
+              />
+            </span>
+            <span className="katilim-field__chevron">
+              <ChevronDownIcon />
+            </span>
+          </div>
+          {errors.referralSources && <p className="katilim-field__error">{errors.referralSources}</p>}
         </motion.div>
 
         <motion.div className="katilim-consent" variants={staggerItem}>

@@ -11,7 +11,9 @@
  * 405 döner.
  */
 import {
+  AGE_GROUPS,
   CONTACT_CHANNELS,
+  REFERRAL_SOURCES,
   sanitizeForSheets,
   validateRegistration,
   type RegistrationInput,
@@ -70,6 +72,14 @@ function resolveEventTitle(slug: string): string | undefined {
 
 function resolveChannelLabel(value: string): string | undefined {
   return CONTACT_CHANNELS.find((c) => c.value === value)?.label;
+}
+
+function resolveReferralLabel(value: string): string | undefined {
+  return REFERRAL_SOURCES.find((r) => r.value === value)?.label;
+}
+
+function resolveAgeGroupLabel(value: string): string | undefined {
+  return AGE_GROUPS.find((a) => a.value === value)?.label;
 }
 
 async function verifyTurnstile(token: string, secret: string, ip: string): Promise<boolean> {
@@ -134,6 +144,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const eventSlugs = Array.isArray(payload.eventSlugs)
     ? payload.eventSlugs.filter((s): s is string => typeof s === 'string')
     : [];
+  const referralSources = Array.isArray(payload.referralSources)
+    ? payload.referralSources.filter((s): s is string => typeof s === 'string')
+    : [];
 
   const input: RegistrationInput = {
     fullName: typeof payload.fullName === 'string' ? payload.fullName : '',
@@ -141,6 +154,8 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     email: typeof payload.email === 'string' ? payload.email : '',
     eventSlugs,
     contactChannel: (typeof payload.contactChannel === 'string' ? payload.contactChannel : '') as RegistrationInput['contactChannel'],
+    referralSources,
+    ageGroup: (typeof payload.ageGroup === 'string' ? payload.ageGroup : '') as RegistrationInput['ageGroup'],
     futureAnnouncements: payload.futureAnnouncements === true,
     website,
     idempotencyKey,
@@ -182,6 +197,10 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     .map((slug) => resolveEventTitle(slug) ?? slug)
     .join(', ');
   const channelLabel = resolveChannelLabel(result.normalized.contactChannel) ?? result.normalized.contactChannel;
+  const referralLabels = result.normalized.referralSources
+    .map((v) => resolveReferralLabel(v) ?? v)
+    .join(', ');
+  const ageGroupLabel = resolveAgeGroupLabel(result.normalized.ageGroup) ?? result.normalized.ageGroup;
 
   if (mockMode) {
     console.log('[register] mock mode: kayıt doğrulandı, Google Sheets\'e yazılmadı');
@@ -206,6 +225,8 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         email: sanitizeForSheets(result.normalized.email),
         eventTitles,
         contactChannel: channelLabel,
+        referralSources: referralLabels,
+        ageGroup: ageGroupLabel,
         futureAnnouncements: result.normalized.futureAnnouncements,
       }),
     });

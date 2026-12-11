@@ -13,6 +13,23 @@ export const CONTACT_CHANNELS: { value: ContactChannel; label: string }[] = [
   { value: 'eposta', label: 'E-posta' },
 ];
 
+export type ReferralSource = 'instagram' | 'website' | 'referral' | 'other';
+
+export const REFERRAL_SOURCES: { value: ReferralSource; label: string }[] = [
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'website', label: 'Web sitemiz' },
+  { value: 'referral', label: 'Arkadaş/Tanıdık tavsiyesi' },
+  { value: 'other', label: 'Diğer' },
+];
+
+export type AgeGroup = 'child' | 'youth' | 'adult';
+
+export const AGE_GROUPS: { value: AgeGroup; label: string }[] = [
+  { value: 'child', label: 'Çocuk' },
+  { value: 'youth', label: 'Genç' },
+  { value: 'adult', label: 'Yetişkin' },
+];
+
 export interface RegistrationInput {
   fullName: string;
   phone: string;
@@ -20,6 +37,9 @@ export interface RegistrationInput {
   /** Birden fazla etkinlik/atölye seçilebilir. */
   eventSlugs: string[];
   contactChannel: ContactChannel | '';
+  /** Birden fazla kaynak seçilebilir. */
+  referralSources: string[];
+  ageGroup: AgeGroup | '';
   futureAnnouncements: boolean;
   /** Honeypot alanı — görünmez, dolu gelirse spam sayılır. */
   website: string;
@@ -32,6 +52,8 @@ export interface FieldErrors {
   email?: string;
   eventSlugs?: string;
   contactChannel?: string;
+  referralSources?: string;
+  ageGroup?: string;
 }
 
 export const MAX_EVENT_SELECTIONS = 8;
@@ -87,6 +109,21 @@ export function validateContactChannel(value: string): string | undefined {
   return undefined;
 }
 
+export function validateReferralSources(values: string[]): string | undefined {
+  if (!Array.isArray(values) || values.length === 0) return 'En az bir seçenek işaretleyin.';
+  if (values.some((v) => typeof v !== 'string' || !REFERRAL_SOURCES.some((r) => r.value === v))) {
+    return 'Geçersiz seçim.';
+  }
+  if (new Set(values).size !== values.length) return 'Aynı seçenek birden fazla kez işaretlenemez.';
+  return undefined;
+}
+
+export function validateAgeGroup(value: string): string | undefined {
+  if (!value) return 'Bir yaş grubu seçin.';
+  if (!AGE_GROUPS.some((a) => a.value === value)) return 'Geçersiz yaş grubu.';
+  return undefined;
+}
+
 export interface ValidationResult {
   ok: boolean;
   errors: FieldErrors;
@@ -96,6 +133,8 @@ export interface ValidationResult {
     email: string;
     eventSlugs: string[];
     contactChannel: ContactChannel;
+    referralSources: string[];
+    ageGroup: AgeGroup;
     futureAnnouncements: boolean;
   };
 }
@@ -135,6 +174,12 @@ export function validateRegistration(
   const eventError = validateEventSlugs(input.eventSlugs, isValidEventSlug);
   if (eventError) errors.eventSlugs = eventError;
 
+  const referralError = validateReferralSources(input.referralSources);
+  if (referralError) errors.referralSources = referralError;
+
+  const ageGroupError = validateAgeGroup(input.ageGroup);
+  if (ageGroupError) errors.ageGroup = ageGroupError;
+
   const ok = Object.keys(errors).length === 0;
   if (!ok) return { ok, errors };
 
@@ -149,6 +194,8 @@ export function validateRegistration(
       email: input.email.trim(),
       eventSlugs: input.eventSlugs,
       contactChannel: input.contactChannel as ContactChannel,
+      referralSources: input.referralSources,
+      ageGroup: input.ageGroup as AgeGroup,
       futureAnnouncements: input.futureAnnouncements,
     },
   };
