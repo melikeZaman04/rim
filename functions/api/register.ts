@@ -131,11 +131,15 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     return jsonResponse(200, { ok: true, referenceNumber: genReferenceNumber() });
   }
 
+  const eventSlugs = Array.isArray(payload.eventSlugs)
+    ? payload.eventSlugs.filter((s): s is string => typeof s === 'string')
+    : [];
+
   const input: RegistrationInput = {
     fullName: typeof payload.fullName === 'string' ? payload.fullName : '',
     phone: typeof payload.phone === 'string' ? payload.phone : '',
     email: typeof payload.email === 'string' ? payload.email : '',
-    eventSlug: typeof payload.eventSlug === 'string' ? payload.eventSlug : '',
+    eventSlugs,
     contactChannel: (typeof payload.contactChannel === 'string' ? payload.contactChannel : '') as RegistrationInput['contactChannel'],
     futureAnnouncements: payload.futureAnnouncements === true,
     website,
@@ -145,6 +149,16 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const result = validateRegistration(input, (slug) => isValidRegistrationEventSlug(slug));
   if (!result.ok || !result.normalized) {
     return jsonResponse(400, { ok: false, error: 'Form alanlarında hata var.', fieldErrors: result.errors });
+  }
+
+  // "Henüz karar vermedim" diğer gerçek etkinliklerle birlikte seçilemez —
+  // arayüz bunu zaten engelliyor, burası ikinci bir güvence katmanı.
+  if (result.normalized.eventSlugs.includes(UNDECIDED_EVENT_VALUE) && result.normalized.eventSlugs.length > 1) {
+    return jsonResponse(400, {
+      ok: false,
+      error: 'Form alanlarında hata var.',
+      fieldErrors: { eventSlugs: '"Henüz karar vermedim" başka bir etkinlikle birlikte seçilemez.' },
+    });
   }
 
   if (!idempotencyKey) {
@@ -164,7 +178,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     }
   }
 
-  const eventTitle = resolveEventTitle(result.normalized.eventSlug) ?? result.normalized.eventSlug;
+  const eventTitles = result.normalized.eventSlugs
+    .map((slug) => resolveEventTitle(slug) ?? slug)
+    .join(', ');
   const channelLabel = resolveChannelLabel(result.normalized.contactChannel) ?? result.normalized.contactChannel;
 
   if (mockMode) {
@@ -188,7 +204,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         fullName: sanitizeForSheets(result.normalized.fullName),
         phone: result.normalized.phone,
         email: sanitizeForSheets(result.normalized.email),
-        eventTitle,
+        eventTitles,
         contactChannel: channelLabel,
         futureAnnouncements: result.normalized.futureAnnouncements,
       }),

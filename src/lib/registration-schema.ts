@@ -17,7 +17,8 @@ export interface RegistrationInput {
   fullName: string;
   phone: string;
   email: string;
-  eventSlug: string;
+  /** Birden fazla etkinlik/atölye seçilebilir. */
+  eventSlugs: string[];
   contactChannel: ContactChannel | '';
   futureAnnouncements: boolean;
   /** Honeypot alanı — görünmez, dolu gelirse spam sayılır. */
@@ -29,9 +30,11 @@ export interface FieldErrors {
   fullName?: string;
   phone?: string;
   email?: string;
-  eventSlug?: string;
+  eventSlugs?: string;
   contactChannel?: string;
 }
+
+export const MAX_EVENT_SELECTIONS = 8;
 
 const NAME_PATTERN = /^[A-Za-zÇçĞğİıÖöŞşÜü\s'.-]+$/;
 
@@ -91,10 +94,18 @@ export interface ValidationResult {
     fullName: string;
     phone: string;
     email: string;
-    eventSlug: string;
+    eventSlugs: string[];
     contactChannel: ContactChannel;
     futureAnnouncements: boolean;
   };
+}
+
+export function validateEventSlugs(eventSlugs: string[], isValidEventSlug: (slug: string) => boolean): string | undefined {
+  if (!Array.isArray(eventSlugs) || eventSlugs.length === 0) return 'En az bir etkinlik seçin.';
+  if (eventSlugs.length > MAX_EVENT_SELECTIONS) return 'Çok fazla etkinlik seçildi.';
+  if (eventSlugs.some((s) => typeof s !== 'string' || !isValidEventSlug(s))) return 'Geçersiz etkinlik seçimi.';
+  if (new Set(eventSlugs).size !== eventSlugs.length) return 'Aynı etkinlik birden fazla kez seçilemez.';
+  return undefined;
 }
 
 /**
@@ -121,8 +132,8 @@ export function validateRegistration(
   const emailError = validateEmail(input.email, emailRequired);
   if (emailError) errors.email = emailError;
 
-  if (!input.eventSlug) errors.eventSlug = 'Bir etkinlik seçin.';
-  else if (!isValidEventSlug(input.eventSlug)) errors.eventSlug = 'Geçersiz etkinlik seçimi.';
+  const eventError = validateEventSlugs(input.eventSlugs, isValidEventSlug);
+  if (eventError) errors.eventSlugs = eventError;
 
   const ok = Object.keys(errors).length === 0;
   if (!ok) return { ok, errors };
@@ -136,7 +147,7 @@ export function validateRegistration(
       fullName: input.fullName.trim().replace(/\s+/g, ' '),
       phone,
       email: input.email.trim(),
-      eventSlug: input.eventSlug,
+      eventSlugs: input.eventSlugs,
       contactChannel: input.contactChannel as ContactChannel,
       futureAnnouncements: input.futureAnnouncements,
     },

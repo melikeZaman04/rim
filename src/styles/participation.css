@@ -127,6 +127,69 @@
   cursor: pointer;
 }
 
+.katilim-field__hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+/* ---------- Çoklu etkinlik seçimi ---------- */
+.katilim-multiselect {
+  position: relative;
+  width: 100%;
+}
+
+.katilim-multiselect__trigger {
+  display: block;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.katilim-multiselect__placeholder {
+  color: var(--color-muted);
+}
+
+.katilim-multiselect__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: -16px;
+  right: -16px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-taupe);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 8px;
+}
+
+.katilim-multiselect__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.katilim-multiselect__option:hover {
+  background: color-mix(in srgb, var(--color-sage) 60%, transparent);
+}
+
+.katilim-multiselect__option input {
+  accent-color: var(--color-olive);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .katilim-field__chevron {
   flex: none;
   color: var(--color-muted);

@@ -20,6 +20,7 @@ import {
   type RegistrationEventOption,
 } from '../../data/registration';
 import { UserIcon, PhoneIcon, MailIcon, CalendarIcon, SendIcon, ChevronDownIcon, BranchGlyph, HeartGlyph } from './icons';
+import EventMultiSelect from './EventMultiSelect';
 import FormSuccess from './FormSuccess';
 import FormError from './FormError';
 
@@ -36,7 +37,7 @@ interface FormState {
   fullName: string;
   phone: string;
   email: string;
-  eventSlug: string;
+  eventSlugs: string[];
   contactChannel: ContactChannel | '';
   futureAnnouncements: boolean;
   website: string;
@@ -46,7 +47,7 @@ const INITIAL_STATE: FormState = {
   fullName: '',
   phone: '',
   email: '',
-  eventSlug: '',
+  eventSlugs: [],
   contactChannel: '',
   futureAnnouncements: false,
   website: '',
@@ -85,7 +86,7 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
 
   useEffect(() => {
     const preselected = resolveEventParam(new URLSearchParams(window.location.search).get('etkinlik'));
-    if (preselected) setField('eventSlug', preselected);
+    if (preselected) setField('eventSlugs', [preselected]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
@@ -169,7 +170,7 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setTouched({ fullName: true, phone: true, email: true, eventSlug: true, contactChannel: true });
+    setTouched({ fullName: true, phone: true, email: true, eventSlugs: true, contactChannel: true });
 
     const result = validateRegistration(
       { ...fields, idempotencyKey: idempotencyKey.current },
@@ -369,37 +370,28 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <div className={fieldClass('eventSlug', !!fields.eventSlug)}>
+          <div className={fieldClass('eventSlugs', fields.eventSlugs.length > 0)}>
             <span className="katilim-field__icon">
               <CalendarIcon />
             </span>
             <span className="katilim-field__control">
-              <label className="katilim-field__label" htmlFor="eventSlug">
-                Katılmak İstediğiniz Etkinlik / Atölye
+              <label className="katilim-field__label" htmlFor="eventSlugs">
+                Katılmak İstediğiniz Etkinlik / Atölye <span className="katilim-field__hint">(birden fazla seçebilirsiniz)</span>
               </label>
-              <select
-                id="eventSlug"
-                className="katilim-field__select"
-                required
-                value={fields.eventSlug}
-                onChange={(e) => setField('eventSlug', e.target.value)}
-                onBlur={() => markTouched('eventSlug')}
-              >
-                <option value="" disabled>
-                  Seçiniz
-                </option>
-                {events.map((ev) => (
-                  <option key={ev.slug} value={ev.slug}>
-                    {ev.title}
-                  </option>
-                ))}
-              </select>
+              <EventMultiSelect
+                id="eventSlugs"
+                events={events}
+                value={fields.eventSlugs}
+                onChange={(next) => setField('eventSlugs', next)}
+                onBlur={() => markTouched('eventSlugs')}
+                invalid={!!errors.eventSlugs}
+              />
             </span>
             <span className="katilim-field__chevron">
               <ChevronDownIcon />
             </span>
           </div>
-          {errors.eventSlug && <p className="katilim-field__error">{errors.eventSlug}</p>}
+          {errors.eventSlugs && <p className="katilim-field__error">{errors.eventSlugs}</p>}
         </motion.div>
 
         <motion.div variants={staggerItem}>

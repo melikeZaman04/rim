@@ -26,6 +26,8 @@ var MAX_BODY_LENGTH = 10000; // karakter — savunma amaçlı üst sınır
 var MAX_FULL_NAME_LENGTH = 80;
 var MIN_FULL_NAME_LENGTH = 2;
 var MAX_EMAIL_LENGTH = 254;
+var MAX_EVENT_SELECTIONS = 8;
+var EVENT_TITLES_SEPARATOR = ', ';
 
 // src/data/events.ts + "Henüz karar vermedim" (UNDECIDED_EVENT_OPTION) ile
 // birebir eşleşmeli. Cloudflare tarafı (functions/api/register.ts) zaten bu
@@ -159,8 +161,22 @@ function validateRequest(e) {
     return { ok: false, error: 'Geçersiz e-posta.' };
   }
 
-  if (typeof body.eventTitle !== 'string' || ALLOWED_EVENT_TITLES.indexOf(body.eventTitle) === -1) {
+  // Birden fazla etkinlik, Cloudflare tarafından ", " ile birleştirilmiş tek
+  // bir metin olarak gelir (ör. "Tefsir Okumaları, Film Etkinliği").
+  if (typeof body.eventTitles !== 'string' || !body.eventTitles) {
     return { ok: false, error: 'Geçersiz etkinlik.' };
+  }
+  var eventTitleList = body.eventTitles.split(EVENT_TITLES_SEPARATOR);
+  if (eventTitleList.length > MAX_EVENT_SELECTIONS) {
+    return { ok: false, error: 'Çok fazla etkinlik seçildi.' };
+  }
+  for (var ti = 0; ti < eventTitleList.length; ti++) {
+    if (ALLOWED_EVENT_TITLES.indexOf(eventTitleList[ti]) === -1) {
+      return { ok: false, error: 'Geçersiz etkinlik.' };
+    }
+  }
+  if (eventTitleList.indexOf('Henüz karar vermedim') !== -1 && eventTitleList.length > 1) {
+    return { ok: false, error: '"Henüz karar vermedim" başka bir etkinlikle birlikte seçilemez.' };
   }
 
   if (typeof body.contactChannel !== 'string' || ALLOWED_CONTACT_CHANNELS.indexOf(body.contactChannel) === -1) {
@@ -185,7 +201,7 @@ function validateRequest(e) {
       fullName: fullName,
       phone: body.phone,
       email: email,
-      eventTitle: body.eventTitle,
+      eventTitles: body.eventTitles,
       contactChannel: body.contactChannel,
       futureAnnouncements: body.futureAnnouncements,
     },
@@ -238,7 +254,7 @@ function processRegistration(body) {
     sanitizeForSheet(body.fullName),
     body.phone,
     sanitizeForSheet(body.email),
-    body.eventTitle,
+    body.eventTitles,
     body.contactChannel,
     body.futureAnnouncements ? 'Evet' : 'Hayır',
     'Yeni Başvuru',
