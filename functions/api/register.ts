@@ -82,6 +82,35 @@ function resolveAgeGroupLabel(value: string): string | undefined {
   return AGE_GROUPS.find((a) => a.value === value)?.label;
 }
 
+interface AppsScriptResult {
+  ok: boolean;
+  referenceNumber?: string;
+  error?: string;
+}
+
+/**
+ * Apps Script Web App'leri POST yanıtlarını 302 ile script.googleusercontent.com'a
+ * yönlendirerek sunar; bu yönlendirme linki SÜRELİ bir token taşır ve bazen
+ * (ağ gecikmesi, Google tarafındaki geçici yoğunluk) süresi dolup "Sayfa
+ * Bulunamadı" gibi geçersiz bir yanıt dönebilir — kalıcı bir bozukluk değil,
+ * aralıklı bir zamanlama sorunu. `null` döner (hata fırlatmaz), çağıran taraf
+ * bunu bir kez daha deneyebilir.
+ */
+async function callAppsScript(url: string, body: unknown): Promise<AppsScriptResult | null> {
+  try {
+    const upstream = await fetch(url, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!upstream.ok) return null;
+    return (await upstream.json().catch(() => null)) as AppsScriptResult | null;
+  } catch {
+    return null;
+  }
+}
+
 async function verifyTurnstile(token: string, secret: string, ip: string): Promise<boolean> {
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -207,47 +236,32 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     return jsonResponse(200, { ok: true, referenceNumber: genReferenceNumber(), mock: true });
   }
 
-  try {
-    // Apps Script Web App'leri bazı durumlarda asıl içeriği 302 ile
-    // script.googleusercontent.com'a yönlendirerek sunar. `redirect: 'follow'`
-    // (fetch'in zaten varsayılanı) bunu şeffafça takip eder; sonuçta elimize
-    // geçen `upstream` her zaman NİHAİ yanıttır — ayrıca JSON içindeki
-    // `ok` alanını da (HTTP 200 olsa bile) aşağıda ayrıca kontrol ediyoruz.
-    const upstream = await fetch(env.GOOGLE_APPS_SCRIPT_URL!, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        secret: env.GOOGLE_APPS_SCRIPT_SECRET,
-        idempotencyKey,
-        fullName: sanitizeForSheets(result.normalized.fullName),
-        phone: result.normalized.phone,
-        email: sanitizeForSheets(result.normalized.email),
-        eventTitles,
-        contactChannel: channelLabel,
-        referralSources: referralLabels,
-        ageGroup: ageGroupLabel,
-        futureAnnouncements: result.normalized.futureAnnouncements,
-      }),
-    });
+  const appsScriptBody = {
+    secret: env.GOOGLE_APPS_SCRIPT_SECRET,
+    idempotencyKey,
+    fullName: sanitizeForSheets(result.normalized.fullName),
+    phone: result.normalized.phone,
+    email: sanitizeForSheets(result.normalized.email),
+    eventTitles,
+    contactChannel: channelLabel,
+    referralSources: referralLabels,
+    ageGroup: ageGroupLabel,
+    futureAnnouncements: result.normalized.futureAnnouncements,
+  };
 
-    if (!upstream.ok) {
-      console.error('[register] Apps Script hata döndürdü', upstream.status);
-      return jsonResponse(502, { ok: false, error: 'Başvurunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin.' });
-    }
+  let upstreamData = await callAppsScript(env.GOOGLE_APPS_SCRIPT_URL!, appsScriptBody);
+  if (!upstreamData) {
+    // İlk deneme, Apps Script'in süreli yönlendirme token'ı yüzünden
+    // başarısız olmuş olabilir — idempotency key aynı kaldığı için bu ikinci
+    // deneme Sheets'te ASLA çift satır oluşturmaz (Code.gs bunu garanti eder).
+    console.error('[register] Apps Script ilk denemede geçersiz yanıt verdi, tekrar deneniyor');
+    upstreamData = await callAppsScript(env.GOOGLE_APPS_SCRIPT_URL!, appsScriptBody);
+  }
 
-    const upstreamData = (await upstream.json().catch(() => null)) as
-      | { ok: boolean; referenceNumber?: string; error?: string }
-      | null;
-
-    if (!upstreamData?.ok || !upstreamData.referenceNumber) {
-      console.error('[register] Apps Script başarısız yanıt', upstreamData?.error);
-      return jsonResponse(502, { ok: false, error: 'Başvurunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin.' });
-    }
-
-    return jsonResponse(200, { ok: true, referenceNumber: upstreamData.referenceNumber });
-  } catch (err) {
-    console.error('[register] Apps Script bağlantı hatası', err instanceof Error ? err.message : err);
+  if (!upstreamData?.ok || !upstreamData.referenceNumber) {
+    console.error('[register] Apps Script başarısız yanıt', upstreamData?.error);
     return jsonResponse(502, { ok: false, error: 'Başvurunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin.' });
   }
+
+  return jsonResponse(200, { ok: true, referenceNumber: upstreamData.referenceNumber });
 }
