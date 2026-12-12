@@ -96,13 +96,15 @@ const posters = [
   .archive__posters figure {
     margin: 0;
   }
-  /* Afişlerin en-boy oranları birbirinden farklı olduğu için satırda
-     eşit yükseklikte görünsünler diye ortak bir oran + cover kullanılır. */
+  /* Afişlerin en-boy oranları birbirinden farklı — satırda eşit yükseklikte
+     görünsünler diye ortak bir kutu yüksekliği veriyoruz, ama afişin kendisi
+     "contain" ile hiç kırpılmadan, olduğu gibi gösteriliyor. Boşta kalan pay
+     bölüm zeminiyle (--color-sage) aynı renkte, göze görünmeden dolduruluyor. */
   .archive__posters img {
     width: 100%;
     aspect-ratio: 2 / 3;
-    object-fit: cover;
-    background: var(--color-linen);
+    object-fit: contain;
+    background: var(--color-sage);
   }
   .archive__posters figcaption {
     margin-top: 10px;
