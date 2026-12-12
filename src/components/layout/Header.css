@@ -175,6 +175,7 @@
      hemen sağında, küçültülmüş bir buton olarak. */
   .site-header__cta {
     justify-self: start;
+    margin-left: 14px;
     min-height: auto;
     padding: 6px 10px;
     font-size: 10px;
