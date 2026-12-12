@@ -263,12 +263,6 @@
   text-underline-offset: 2px;
 }
 
-.katilim-kvkk-note {
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--color-muted);
-}
-
 /* ---------- Gönder butonu ---------- */
 .katilim-submit {
   margin-top: var(--space-md);

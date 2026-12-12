@@ -46,7 +46,7 @@ export const works: Work[] = [
     dates: ['28 Kasım 2026'],
     place: 'RİM Akademi',
     poster: {
-      src: '/images/afis/camalti-boyama-workshop.jpg',
+      src: '/images/afis/camalti-boyama-workshop(1).jpg',
       alt: 'Camaltı Boyama Workshop afişi: boya paleti, fırçalar ve camaltı çalışmaları',
     },
     highlight: 'Farklı desenler, renkler ve tekniklerle kendi tasarımını oluştur.',

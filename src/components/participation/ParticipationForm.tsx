@@ -515,14 +515,6 @@ export default function ParticipationForm({ turnstileSiteKey }: Props) {
         </motion.div>
 
         <motion.div className="katilim-consent" variants={staggerItem}>
-          <p className="katilim-kvkk-note">
-            Bilgileriniz, başvurunuzu değerlendirmek amacıyla işlenir. Kişisel verilerin işlenmesine
-            ilişkin aydınlatma metni için{' '}
-            <a href="/kvkk" target="_blank" rel="noreferrer">
-              KVKK aydınlatma metnine
-            </a>{' '}
-            bakabilirsiniz.
-          </p>
           <label className="katilim-checkbox">
             <input
               type="checkbox"
