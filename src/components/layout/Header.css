@@ -176,9 +176,9 @@
   .site-header__cta {
     justify-self: start;
     min-height: auto;
-    padding: 10px 15px;
-    font-size: 14px;
-    gap: 8px;
+    padding: 6px 10px;
+    font-size: 10px;
+    gap: 5px;
     white-space: nowrap;
   }
   .site-header__burger {
