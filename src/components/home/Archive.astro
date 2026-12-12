@@ -96,11 +96,13 @@ const posters = [
   .archive__posters figure {
     margin: 0;
   }
-  /* Afişler gerçek boyutunda, kırpılmadan gösterilir; kutu görselin
-     kendi oranına göre boyutlanır, boşluk kalmaz. */
+  /* Afişlerin en-boy oranları birbirinden farklı olduğu için satırda
+     eşit yükseklikte görünsünler diye ortak bir oran + cover kullanılır. */
   .archive__posters img {
     width: 100%;
-    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--color-linen);
   }
   .archive__posters figcaption {
     margin-top: 10px;
