@@ -74,7 +74,7 @@ export const events: RimEvent[] = [
     programId: 'kuran-kursu',
     number: '06',
     title: "Kur'an-ı Kerim'i Güzel Okuma Kursu",
-    description: 'Her gün devam eden, seviye gözetmeksizin herkese açık okuma dersi.',
+    description: 'Her gün devam eden, seviye gözetmeksizin okuma dersi.',
     image: '/images/events/tefsir.jpg',
     imageAlt: "Kur'an-ı Kerim okuyan bir katılımcı",
   },

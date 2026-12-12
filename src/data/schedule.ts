@@ -30,7 +30,7 @@ export const programs: Program[] = [
     when: 'Günlük',
     kind: 'Ders',
     repeat: { type: 'daily' },
-    description: 'Her gün devam eden, seviye gözetmeksizin herkese açık okuma dersi.',
+    description: 'Her gün devam eden, seviye gözetmeksizin okuma dersi.',
   },
   {
     id: 'tefsir-okumalari',
