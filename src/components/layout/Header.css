@@ -158,7 +158,7 @@
 
 @media (max-width: 900px) {
   .site-header__inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto auto 1fr;
   }
   /* 108px'lik logo dar ekranda hamburger ile birlikte satırdan taşıyordu */
   .site-header__logo-img,
@@ -171,8 +171,15 @@
     padding-bottom: 6px;
     padding-left: 8px;
   }
+  /* "Bize katıl" dar ekranda da görünür kalsın — logo/Akademi yazısının
+     hemen sağında, küçültülmüş bir buton olarak. */
   .site-header__cta {
-    display: none;
+    justify-self: start;
+    min-height: auto;
+    padding: 9px 13px;
+    font-size: 12px;
+    gap: 7px;
+    white-space: nowrap;
   }
   .site-header__burger {
     display: flex;
