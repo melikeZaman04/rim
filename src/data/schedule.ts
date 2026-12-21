@@ -33,16 +33,6 @@ export const programs: Program[] = [
     description: 'Her gün devam eden, seviye gözetmeksizin okuma dersi.',
   },
   {
-    id: 'tefsir-okumalari',
-    title: 'Tefsir Okumaları',
-    time: '19.00',
-    when: 'Pazartesi',
-    kind: 'Ders',
-    repeat: { type: 'weekly', weekday: 1 },
-    description:
-      "Kur'an'ı ayetlerin iniş bağlamı ve tefsirlerin ışığında birlikte okuyup anlamaya çalıştığımız ders halkası.",
-  },
-  {
     id: 'anneler-dersleri',
     title: 'Annelere Yönelik Dersler',
     time: '13.30',

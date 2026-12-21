@@ -18,16 +18,6 @@ export interface RimEvent {
 // Görseller geçicidir: gerçek etkinlik fotoğrafları geldiğinde yalnızca `image` alanını güncellemek yeterli.
 export const events: RimEvent[] = [
   {
-    slug: 'tefsir-dersi',
-    kind: 'Ders',
-    programId: 'tefsir-okumalari',
-    number: '01',
-    title: 'Tefsir Okumaları',
-    description: 'Kur\'an\'ı birlikte okuyup anlamaya çalıştığımız düzenli ders halkası.',
-    image: '/images/events/tefsir-dersi.jpg',
-    imageAlt: 'Çimenlikte halka olmuş katılımcıların ellerinde tuttuğu tefsir kitapları ve üzerlerine konmuş güller',
-  },
-  {
     slug: 'workshop',
     kind: 'Atölye',
     programId: 'workshop',

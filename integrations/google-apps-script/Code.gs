@@ -35,7 +35,6 @@ var EVENT_TITLES_SEPARATOR = ', ';
 // listeden türetilmiş bir başlık gönderiyor; burada ikinci, bağımsız bir
 // doğrulama katmanı olarak tutuyoruz.
 var ALLOWED_EVENT_TITLES = [
-  'Tefsir Okumaları',
   'Workshop ve Sanat Atölyesi',
   'Annelere Yönelik Dersler',
   'Çocuklar İçin Okuma Atölyesi',
@@ -170,7 +169,7 @@ function validateRequest(e) {
   }
 
   // Birden fazla etkinlik, Cloudflare tarafından ", " ile birleştirilmiş tek
-  // bir metin olarak gelir (ör. "Tefsir Okumaları, Film Etkinliği").
+  // bir metin olarak gelir (ör. "Workshop ve Sanat Atölyesi, Film Etkinliği").
   if (typeof body.eventTitles !== 'string' || !body.eventTitles) {
     return { ok: false, error: 'Geçersiz etkinlik.' };
   }

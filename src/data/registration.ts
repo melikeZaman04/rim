@@ -34,7 +34,8 @@ export const UNDECIDED_EVENT_OPTION: RegistrationEventOption = {
 
 /**
  * URL'den gelen ?etkinlik= değerini doğrular. events.slug veya schedule.programId
- * eşleşmesi kabul edilir (ör. hem 'tefsir-dersi' hem 'tefsir-okumalari').
+ * eşleşmesi kabul edilir (ör. hem events.slug 'cocuk-okuma-atolyesi' hem
+ * schedule.programId 'cocuk-okuma' aynı etkinliğe erişir).
  * Geçersiz veya artık aktif olmayan bir değer sessizce yok sayılır (seçim boş kalır).
  */
 export function resolveEventParam(raw: string | null | undefined, today: Date = new Date()): string | undefined {

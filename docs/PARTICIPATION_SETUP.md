@@ -33,8 +33,8 @@ kurumun onayladığı metinle değiştirin.
    | Başvuru No | Kayıt Tarihi | Ad Soyad | Telefon | E-posta | Etkinlik | İletişim Tercihi | Duyuru İzni | Başvuru Durumu | Yönetici Notu | Idempotency Key |
 
    > **Not:** Form artık birden fazla etkinlik seçimine izin veriyor —
-   > "Etkinlik" sütunu (F) birden fazla seçildiğinde `"Tefsir Okumaları,
-   > Sosyal Sorumluluk"` gibi virgülle ayrılmış bir liste olarak gelir.
+   > "Etkinlik" sütunu (F) birden fazla seçildiğinde `"Workshop ve Sanat
+   > Atölyesi, Sosyal Sorumluluk"` gibi virgülle ayrılmış bir liste olarak gelir.
 
 5. Adres çubuğundaki `.../spreadsheets/d/<BU_KISIM>/edit` kısmından
    **Spreadsheet ID**'yi not edin — birazdan Script Properties'e gireceksiniz.
