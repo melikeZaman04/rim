@@ -46,7 +46,6 @@ export const works: Work[] = [
       "Kur'an-ı Kerim'i yalnızca okumakla yetinmeyip anlamak, ayetleri üzerinde düşünmek ve hayatımıza rehber edinmek için bir araya geliyoruz.",
     dates: [],
     place: 'RİM Akademi',
-    highlight: 'Birlikte okuyalım, birlikte anlayalım, birlikte derinleşelim.',
     body: [
       "RİM Akademi'de gerçekleştirdiğimiz tefsir derslerinde, Kur'an-ı Kerim'in mesajını ayetlerin iniş bağlamı, temel kavramları ve klasik ve çağdaş tefsirlerin ışığında ele alıyoruz.",
       "Sureleri ve ayetleri konu bütünlüğü içerisinde inceleyerek Kur'an'ın insan, hayat, toplum ve varoluşa dair mesajlarını birlikte anlamaya çalışıyoruz.",
