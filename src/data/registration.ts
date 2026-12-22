@@ -18,9 +18,16 @@ function isProgramStillActive(programId: string, today: Date): boolean {
   return true;
 }
 
-/** Kayıt alınabilecek etkinlikler: her event, ya aktif bir programa bağlıdır ya da (Sosyal Sorumluluk gibi) sürekli bir çalışmadır. */
+/**
+ * Kayıt alınabilecek etkinlikler: her event, ya aktif bir programa bağlıdır ya
+ * da (Sosyal Sorumluluk gibi) sürekli bir çalışmadır. `registrable: false`
+ * işaretli etkinlikler (ör. dışarıdan kayıt alınmayan, kontenjanı dolu
+ * çalışmalar) site genelinde görünmeye devam eder ama bu listede yer almaz —
+ * yani katılım formunda seçilemezler.
+ */
 export function getActiveRegistrationEvents(today: Date = new Date()): RegistrationEventOption[] {
   return events
+    .filter((e: RimEvent) => e.registrable !== false)
     .filter((e: RimEvent) => (e.programId ? isProgramStillActive(e.programId, today) : true))
     .map((e) => ({ slug: e.slug, title: e.title }));
 }

@@ -38,6 +38,40 @@ export interface Work {
 
 export const works: Work[] = [
   {
+    slug: 'tefsir-dersi',
+    kicker: 'Ders',
+    title: 'Tefsir Okumaları',
+    when: 'Pazartesi · 19.00',
+    summary:
+      "Kur'an-ı Kerim'i yalnızca okumakla yetinmeyip anlamak, ayetleri üzerinde düşünmek ve hayatımıza rehber edinmek için bir araya geliyoruz.",
+    dates: [],
+    place: 'RİM Akademi',
+    highlight: 'Birlikte okuyalım, birlikte anlayalım, birlikte derinleşelim.',
+    body: [
+      "RİM Akademi'de gerçekleştirdiğimiz tefsir derslerinde, Kur'an-ı Kerim'in mesajını ayetlerin iniş bağlamı, temel kavramları ve klasik ve çağdaş tefsirlerin ışığında ele alıyoruz.",
+      "Sureleri ve ayetleri konu bütünlüğü içerisinde inceleyerek Kur'an'ın insan, hayat, toplum ve varoluşa dair mesajlarını birlikte anlamaya çalışıyoruz.",
+      'Amacımız; okuyan, sorgulayan, düşünen, öğrendiklerini hayatıyla buluşturan ve Kur\'an ile bağını güçlendiren bir öğrenme ortamı oluşturmak.',
+      "Çünkü inanıyoruz ki Kur'an'la kurulan bağ, anlamakla derinleşir; anlamak ise üzerinde düşünmekle başlar.",
+    ],
+    gallery: [
+      {
+        src: '/images/events/tefsir-dersi.jpg',
+        alt: 'Çimenlikte halka olmuş katılımcıların ellerinde tuttuğu tefsir kitapları ve üzerlerine konmuş güller',
+        caption: 'Ders halkamızdan',
+      },
+      {
+        src: '/images/events/tefsir-dersi-2.jpg',
+        alt: 'Minderlerin üzerine dizilmiş tefsir kitapları ve her birinin yanında ince belli çay bardakları',
+        caption: 'Ders öncesi hazırlık',
+      },
+      {
+        src: '/images/events/tefsir-dersi-3.jpg',
+        alt: 'Elde tutulan bir bardak çay; arkada derse katılanlar koltuklarda oturuyor',
+        caption: 'Ders arası',
+      },
+    ],
+  },
+  {
     slug: 'workshop',
     kicker: 'Atölye',
     title: 'Camaltı Boyama Workshop',

@@ -7,6 +7,9 @@ export interface RimEvent {
   programId?: string;
   /** Afiş gibi tamamı görünmesi gereken görseller için true — kırpılmadan sığdırılır. */
   fit?: boolean;
+  /** false ise bu etkinlik katılım formunda seçenek olarak gösterilmez (dışarıdan kayıt alınmaz),
+   *  ama site genelinde (Çalışmalarımız, haftalık program, çalışma sayfası) olduğu gibi kalır. */
+  registrable?: boolean;
   slug: string;
   number: string;
   title: string;
@@ -17,6 +20,17 @@ export interface RimEvent {
 
 // Görseller geçicidir: gerçek etkinlik fotoğrafları geldiğinde yalnızca `image` alanını güncellemek yeterli.
 export const events: RimEvent[] = [
+  {
+    slug: 'tefsir-dersi',
+    kind: 'Ders',
+    programId: 'tefsir-okumalari',
+    number: '01',
+    registrable: false,
+    title: 'Tefsir Okumaları',
+    description: 'Kur\'an\'ı birlikte okuyup anlamaya çalıştığımız düzenli ders halkası.',
+    image: '/images/events/tefsir-dersi.jpg',
+    imageAlt: 'Çimenlikte halka olmuş katılımcıların ellerinde tuttuğu tefsir kitapları ve üzerlerine konmuş güller',
+  },
   {
     slug: 'workshop',
     kind: 'Atölye',
